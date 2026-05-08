@@ -1,0 +1,52 @@
+import { Ionicons } from '@expo/vector-icons';
+import { TouchableOpacity, View } from 'react-native';
+
+import { COLOR_TEXT } from '@/shared/assets/styles/color.styles';
+import { ButtonBase } from '@/shared/ui/buttons';
+import { Avatar, Rating } from '@/shared/ui/others';
+import { UIText12Reg, UIText14SB } from '@/shared/ui/paragraphs';
+import { BgBorderDefault } from '@/shared/ui/wrappers';
+
+import { styles } from './ProfileHeader.styles';
+
+const ProfileHeader = () => {
+	return (
+		<BgBorderDefault style={styles.card}>
+			<View style={styles.row}>
+				<Avatar shape="square" size="huge" src={undefined} />
+				<View style={styles.info}>
+					<UIText14SB>Аполлинария Владимировна</UIText14SB>
+					<Rating rating={4.3} size="medium" right />
+					<TouchableOpacity>
+						<UIText12Reg style={styles.link}>4 отзыва</UIText12Reg>
+					</TouchableOpacity>
+					<UIText12Reg style={styles.date}>
+						На платформе с 2024
+					</UIText12Reg>
+				</View>
+			</View>
+
+			<View style={styles.actions}>
+				<ButtonBase color="brand" style={styles.btnEdit}>
+					<Ionicons name="pencil-outline" size={16} color="#FFF" />
+					<UIText14SB style={styles.btnTextEdit}>
+						Редактировать профиль
+					</UIText14SB>
+				</ButtonBase>
+				<ButtonBase
+					color="transparent"
+					withBorder
+					style={styles.btnShare}
+				>
+					<Ionicons
+						name="share-social-outline"
+						size={18}
+						color={COLOR_TEXT['text-primary']}
+					/>
+				</ButtonBase>
+			</View>
+		</BgBorderDefault>
+	);
+};
+
+export { ProfileHeader };
