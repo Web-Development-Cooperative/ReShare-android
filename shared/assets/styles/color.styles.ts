@@ -1,4 +1,6 @@
 const COLOR_BASE = {
+	'black-05a': 'rgba(0, 0, 0, 0.05)',
+	'black-15a': 'rgba(0, 0, 0, 0.15)',
 	'black-25a': 'rgba(0, 0, 0, 0.25)',
 	'black-50a': 'rgba(0, 0, 0, 0.5)',
 
