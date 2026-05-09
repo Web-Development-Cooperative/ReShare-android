@@ -6,6 +6,7 @@ export const apiTags = {
 	Posts: 'Posts',
 	Listings: 'Listings',
 	Files: 'Files',
+	Leaderboard: 'Leaderboard',
 } as const;
 
 export type ApiTag = (typeof apiTags)[keyof typeof apiTags];

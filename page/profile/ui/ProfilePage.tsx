@@ -13,7 +13,7 @@ import { ProfileTabs } from './profileTabs/ProfileTabs';
 import { styles } from './ProfilePage.styles';
 
 function ProfilePage() {
-	const { activeTab, setActiveTab, tabs, metrics, content } =
+	const { profile, activeTab, setActiveTab, tabs, metrics, content } =
 		useProfilePage();
 
 	return (
@@ -26,7 +26,7 @@ function ProfilePage() {
 				showsVerticalScrollIndicator={false}
 				contentContainerStyle={styles.scrollContent}
 			>
-				<ProfileHeader />
+				<ProfileHeader profile={profile} />
 				<EcoMetricsSection metrics={metrics} />
 				<ProfileTabs
 					tabs={tabs}
