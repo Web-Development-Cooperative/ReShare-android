@@ -1,31 +1,34 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 
-const useLoginPage = () => {
-	const [typeForm, setTypeForm] = useState<'login' | 'reg'>('login');
-	const [value, setValue] = useState<{ [key: string]: string }>({});
+import { useLogin } from '@/features/login';
+import { useRegistration } from '@/features/registration';
 
-	const handleChange = (field: string, text: string) => {
-		setValue((prev) => ({ ...prev, [field]: text }));
-	};
+import type { AuthFormType } from '@/shared/ui/others';
+
+const useLoginPage = () => {
+	const [typeForm, setTypeForm] = useState<AuthFormType>('login');
+
+	const loginFeature = useLogin();
+	const registrationFeature = useRegistration();
 
 	const toggleFormType = () => {
 		setTypeForm((t) => (t === 'login' ? 'reg' : 'login'));
+		loginFeature.reset();
+		registrationFeature.reset();
 	};
 
-	const handleSubmit = () => {
-		// Здесь будет вызов API логина/регистрации
-		console.log('Submitting:', value);
-		router.replace('/');
-	};
+	const activeFeature =
+		typeForm === 'login' ? loginFeature : registrationFeature;
 
 	return {
 		typeForm,
-		value,
+		value: activeFeature.value,
+		errors: activeFeature.errors,
+		isLoading: activeFeature.isLoading,
 		handlers: {
-			onChange: handleChange,
+			onChange: activeFeature.handleChange,
 			onToggleType: toggleFormType,
-			onSubmit: handleSubmit,
+			onSubmit: activeFeature.handleSubmit,
 		},
 	};
 };

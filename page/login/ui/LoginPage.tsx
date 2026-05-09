@@ -14,7 +14,7 @@ import { LoginLogo } from './loginLogo/LoginLogo';
 import { styles } from './LoginPage.styles';
 
 const LoginPage = () => {
-	const { typeForm, value, handlers } = useLoginPage();
+	const { typeForm, value, errors, isLoading, handlers } = useLoginPage();
 	return (
 		<SafeAreaView style={styles.safe}>
 			<StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
@@ -31,6 +31,8 @@ const LoginPage = () => {
 					<LoginCard
 						typeForm={typeForm}
 						value={value}
+						errors={errors}
+						isLoading={isLoading}
 						onSubmit={handlers.onSubmit}
 						onChange={handlers.onChange}
 						onToggleType={handlers.onToggleType}

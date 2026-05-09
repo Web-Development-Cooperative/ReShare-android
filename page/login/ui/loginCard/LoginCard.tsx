@@ -13,6 +13,7 @@ import type { ILoginCard } from '../../model/loginCard.types';
 const LoginCard: ILoginCard = ({
 	typeForm,
 	value,
+	errors,
 	onChange,
 	onSubmit,
 	onToggleType,
@@ -22,6 +23,7 @@ const LoginCard: ILoginCard = ({
 			<AuthForm
 				typeForm={typeForm}
 				value={value}
+				errors={errors}
 				onChange={onChange}
 				onSubmit={onSubmit}
 			/>
