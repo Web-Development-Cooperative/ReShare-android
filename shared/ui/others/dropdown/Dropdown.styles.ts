@@ -40,6 +40,15 @@ export const dropdownStyles = StyleSheet.create({
 		paddingHorizontal: 8,
 		paddingVertical: 4,
 	},
+	clearOverlay: {
+		position: 'absolute',
+		right: 2,
+		top: 0,
+		bottom: 0,
+		justifyContent: 'center',
+		paddingHorizontal: 8,
+		zIndex: 10,
+	},
 	clearText: {
 		fontSize: 14,
 		color: COLOR_TEXT['text-secondary'].trim(),

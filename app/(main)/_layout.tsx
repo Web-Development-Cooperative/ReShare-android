@@ -45,6 +45,20 @@ export default function MainLayout() {
 					),
 				}}
 			/>
+			<Tabs.Screen
+				name="newPublication"
+				options={{
+					title: 'Новое объявление',
+					headerShown: false,
+					tabBarIcon: ({ color, size }) => (
+						<Ionicons
+							name="add-circle-outline"
+							size={size}
+							color={color}
+						/>
+					),
+				}}
+			/>
 		</Tabs>
 	);
 }

@@ -4,13 +4,17 @@ import type { DropdownOption } from './Dropdown.types';
 type Params = {
 	options: DropdownOption[];
 	multiple?: boolean;
-	value?: string | number | Array<string | number>;
+	value?: string | number | (string | number)[];
 	onChange?: (val: string) => void;
 	disabled?: boolean;
 };
 
-const toArray = (v?: unknown): Array<string | number> =>
-	v == null ? [] : Array.isArray(v) ? (v as Array<string | number>) : [v as string | number];
+const toArray = (v?: unknown): (string | number)[] =>
+	v == null
+		? []
+		: Array.isArray(v)
+			? (v as (string | number)[])
+			: [v as string | number];
 
 const useDropdown = ({
 	options,
@@ -34,6 +38,7 @@ const useDropdown = ({
 			next = exists ? [] : [opt.value.toString()];
 		}
 		onChange?.(next[0] ?? '');
+		setOpen(false);
 	};
 
 	const renderValueText = () => {
@@ -49,7 +54,14 @@ const useDropdown = ({
 
 	const optionsWithId = options.map((o) => ({ ...o, id: o.value }));
 
-	return { open, setOpen, selected, toggleOption, renderValueText, optionsWithId };
+	return {
+		open,
+		setOpen,
+		selected,
+		toggleOption,
+		renderValueText,
+		optionsWithId,
+	};
 };
 
 export { useDropdown };
