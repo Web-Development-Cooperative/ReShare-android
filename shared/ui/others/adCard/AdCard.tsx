@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { Image, Text, TouchableOpacity, View } from 'react-native';
 import { styles } from './AdCard.styles';
 
@@ -12,9 +13,18 @@ const PLACEHOLDER_COLORS = [
 ];
 
 function AdCard({ item }: { item: Record<string, any> }) {
-	console.log(item);
-	return (
-		<TouchableOpacity style={styles.card} activeOpacity={0.75}>
+	const router = useRouter();
+
+	const handlePress = item.id
+		? () =>
+				router.push({
+					pathname: '/(main)/ad/[id]' as any,
+					params: { id: item.id },
+				})
+		: undefined;
+
+	const inner = (
+		<>
 			{item.thumbnailUrl ? (
 				<Image
 					source={{
@@ -68,8 +78,22 @@ function AdCard({ item }: { item: Record<string, any> }) {
 					))}
 				</View>
 			</View>
-		</TouchableOpacity>
+		</>
 	);
+
+	if (item.id) {
+		return (
+			<TouchableOpacity
+				style={styles.card}
+				activeOpacity={0.75}
+				onPress={handlePress}
+			>
+				{inner}
+			</TouchableOpacity>
+		);
+	}
+
+	return <View style={styles.card}>{inner}</View>;
 }
 
 export { AdCard };

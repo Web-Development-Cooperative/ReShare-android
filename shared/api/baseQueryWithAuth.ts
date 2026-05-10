@@ -30,7 +30,10 @@ const COOKIE_ACCESS_NAME = 'accessToken';
 const COOKIE_REFRESH_NAME = 'refreshToken';
 
 /** Парсит значение куки по имени из строки Set-Cookie. */
-const parseCookieValue = (cookieHeader: string, name: string): string | null => {
+const parseCookieValue = (
+	cookieHeader: string,
+	name: string,
+): string | null => {
 	// Несколько Set-Cookie склеиваются через запятую, но только
 	// когда запятая не является частью значения (напр. expires).
 	const parts = cookieHeader.split(/,(?=\s*[\w-]+=)/);
@@ -71,13 +74,10 @@ const baseQueryWithoutAuth = fetchBaseQuery({
 	baseUrl: BASE_API_URL,
 	prepareHeaders: async (headers) => {
 		headers.set('Content-Type', 'application/json');
-		console.log(3);
 
 		const token = await SecureStore.getItemAsync(TOKEN_KEY);
 
-		console.log(token);
 		if (token) {
-			console.log(4);
 			headers.set('Authorization', `Bearer ${token}`);
 		}
 
@@ -99,13 +99,9 @@ const baseQueryWithAuth: BaseQueryFn<
 	FetchBaseQueryMeta
 > = async (args, api, extraOptions) => {
 	let result = await baseQueryWithoutAuth(args, api, extraOptions);
-	console.log(1);
 
 	if (result.error && result.error.status === 401) {
 		const refreshToken = await SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
-
-		console.log(2);
-		console.log(refreshToken);
 
 		if (refreshToken) {
 			const refreshResult = await baseQueryWithoutAuth(

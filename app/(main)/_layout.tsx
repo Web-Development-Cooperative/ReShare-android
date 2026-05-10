@@ -59,6 +59,13 @@ export default function MainLayout() {
 					),
 				}}
 			/>
+			<Tabs.Screen
+				name="ad/[id]"
+				options={{
+					href: null,
+					headerShown: false,
+				}}
+			/>
 		</Tabs>
 	);
 }
