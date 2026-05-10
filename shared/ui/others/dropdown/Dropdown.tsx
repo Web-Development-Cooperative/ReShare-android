@@ -1,4 +1,5 @@
 import { InputBase } from '@/shared/ui/inputs';
+import { UniList } from '@/shared/ui/others';
 import type { FC } from 'react';
 import {
 	Pressable,
@@ -7,7 +8,6 @@ import {
 	TouchableOpacity,
 	View,
 } from 'react-native';
-import { UniList } from '@/shared/ui/others';
 import { dropdownStyles } from './Dropdown.styles';
 import type { DropdownOption, DropdownProps } from './Dropdown.types';
 import { useDropdown } from './useDropdown.hook';
@@ -33,25 +33,33 @@ const Dropdown: FC<DropdownProps> = ({
 
 	return (
 		<View style={dropdownStyles.wrapper}>
-			<InputBase
-				value={displayText}
-				placeholder={placeholder}
-				editable={false}
+			<TouchableOpacity
+				activeOpacity={0.7}
+				onPress={() => !disabled && setOpen((s) => !s)}
 				disabled={disabled}
-				onPressIn={() => !disabled && setOpen((s) => !s)}
-				rightIcon={
-					displayText !== '' ? (
-						<TouchableOpacity
-							onPress={() => !disabled && onChange?.('')}
-							style={dropdownStyles.clearBtn}
-						>
-							<Text style={dropdownStyles.clearText}>✕</Text>
-						</TouchableOpacity>
-					) : (
-						<Text style={{ fontSize: 12 }}>▼</Text>
-					)
-				}
-			/>
+			>
+				<View pointerEvents="none">
+					<InputBase
+						value={displayText}
+						placeholder={placeholder}
+						editable={false}
+						disabled={disabled}
+						rightIcon={
+							displayText === '' &&
+							!disabled && <Text style={{ fontSize: 12 }}>▼</Text>
+						}
+					/>
+				</View>
+			</TouchableOpacity>
+
+			{displayText !== '' && !disabled && (
+				<TouchableOpacity
+					onPress={() => onChange?.('')}
+					style={dropdownStyles.clearOverlay}
+				>
+					<Text style={dropdownStyles.clearText}>✕</Text>
+				</TouchableOpacity>
+			)}
 
 			{open && (
 				<View style={dropdownStyles.panel}>
