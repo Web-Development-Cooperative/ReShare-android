@@ -32,20 +32,6 @@ export default function MainLayout() {
 				}}
 			/>
 			<Tabs.Screen
-				name="profile"
-				options={{
-					title: 'Профиль',
-					headerShown: false,
-					tabBarIcon: ({ color, size }) => (
-						<Ionicons
-							name="person-outline"
-							size={size}
-							color={color}
-						/>
-					),
-				}}
-			/>
-			<Tabs.Screen
 				name="newPublication"
 				options={{
 					title: 'Новое объявление',
@@ -60,7 +46,42 @@ export default function MainLayout() {
 				}}
 			/>
 			<Tabs.Screen
+				name="messages"
+				options={{
+					title: 'Чаты',
+					headerShown: false,
+					tabBarIcon: ({ color, size }) => (
+						<Ionicons
+							name="chatbubble-outline"
+							size={size}
+							color={color}
+						/>
+					),
+				}}
+			/>
+			<Tabs.Screen
+				name="profile"
+				options={{
+					title: 'Профиль',
+					headerShown: false,
+					tabBarIcon: ({ color, size }) => (
+						<Ionicons
+							name="person-outline"
+							size={size}
+							color={color}
+						/>
+					),
+				}}
+			/>
+			<Tabs.Screen
 				name="ad/[id]"
+				options={{
+					href: null,
+					headerShown: false,
+				}}
+			/>
+			<Tabs.Screen
+				name="chat/[id]"
 				options={{
 					href: null,
 					headerShown: false,

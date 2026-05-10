@@ -7,6 +7,7 @@ import {
 	useUpdateListingMutation,
 	useUpdateListingStatusMutation,
 } from '@/entities/listings';
+import { useCreateConversationMutation } from '@/entities/messages';
 import { useGetUserProfileQuery } from '@/entities/users';
 import { getToken, TOKEN_KEY } from '@/shared/api';
 import {
@@ -49,6 +50,8 @@ const useAdPage = () => {
 
 	const [updateListingStatus] = useUpdateListingStatusMutation();
 	const [updateListing, { isLoading: isSaving }] = useUpdateListingMutation();
+	const [createConversation, { isLoading: isCreatingChat }] =
+		useCreateConversationMutation();
 
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [editForm, setEditForm] = useState<EditFormData>({
@@ -189,9 +192,21 @@ const useAdPage = () => {
 				{
 					id: 1,
 					color: 'brand',
-					text: 'Написать сообщение',
-					onPress: () => {
-						Alert.alert('Скоро', 'Чат пока не реализован');
+					text: isCreatingChat ? 'Создание...' : 'Написать сообщение',
+					onPress: async () => {
+						if (!data?.donor?.id || !data?.id) return;
+						try {
+							const result = await createConversation({
+								recipientId: data.donor.id,
+								listingId: data.id,
+							}).unwrap();
+							router.push({
+								pathname: '/(main)/chat/[id]' as any,
+								params: { id: result.conversationId },
+							});
+						} catch {
+							Alert.alert('Ошибка', 'Не удалось создать чат');
+						}
 					},
 				},
 				{
