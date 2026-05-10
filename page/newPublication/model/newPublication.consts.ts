@@ -53,6 +53,7 @@ const STEP_SCHEMAS: Record<
 		title: { required: true },
 		categoryId: { required: true },
 		condition: { required: true },
+		description: { required: true },
 		weightGrams: { required: true },
 	},
 	2: {

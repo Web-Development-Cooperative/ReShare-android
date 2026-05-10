@@ -5,10 +5,7 @@ export const paginationStyles = StyleSheet.create({
 	wrapper: {
 		flexDirection: 'row',
 		alignItems: 'center',
-		justifyContent: 'space-between',
-		flexWrap: 'wrap',
-		gap: 8,
-		padding: 12,
+		justifyContent: 'center',
 	},
 	infoText: {
 		fontSize: 14,

@@ -1,6 +1,6 @@
-import { Text, TouchableOpacity, View } from 'react-native';
-import { styles } from './AdCard.styles';
 import { Ionicons } from '@expo/vector-icons';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { styles } from './AdCard.styles';
 
 const PLACEHOLDER_COLORS = [
 	'#D1FAE5',
@@ -12,20 +12,37 @@ const PLACEHOLDER_COLORS = [
 ];
 
 function AdCard({ item }: { item: Record<string, any> }) {
+	console.log(item);
 	return (
 		<TouchableOpacity style={styles.card} activeOpacity={0.75}>
-			<View
-				style={[
-					styles.cardImage,
-					{ backgroundColor: PLACEHOLDER_COLORS[item.colorIdx] },
-				]}
-			>
-				<Ionicons
-					name="image-outline"
-					size={40}
-					color="rgba(0,0,0,0.2)"
+			{item.thumbnailUrl ? (
+				<Image
+					source={{
+						uri: item.thumbnailUrl.replace(
+							'localhost',
+							process.env.EXPO_PUBLIC_ADDRESS || '10.5.61.102',
+						),
+					}}
+					style={styles.cardImage}
+					resizeMode="cover"
 				/>
-			</View>
+			) : (
+				<View
+					style={[
+						styles.cardImage,
+						{
+							backgroundColor:
+								PLACEHOLDER_COLORS[item.colorIdx ?? 0],
+						},
+					]}
+				>
+					<Ionicons
+						name="image-outline"
+						size={40}
+						color="rgba(0,0,0,0.2)"
+					/>
+				</View>
+			)}
 			<View style={styles.cardBody}>
 				<Text style={styles.cardTitle} numberOfLines={2}>
 					{item.title}

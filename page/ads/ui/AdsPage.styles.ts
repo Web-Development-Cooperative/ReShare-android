@@ -9,6 +9,10 @@ const styles = StyleSheet.create({
 		color: COLOR_BASE['black-50a'],
 		marginBottom: 8,
 	},
+	loader: {
+		flex: 1,
+		alignSelf: 'center',
+	},
 });
 
 export { styles };

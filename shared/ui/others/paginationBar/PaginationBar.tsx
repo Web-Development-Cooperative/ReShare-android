@@ -1,9 +1,13 @@
+import { AntDesign } from '@expo/vector-icons';
+import { Text, View } from 'react-native';
+
 import { ButtonBase } from '@/shared/ui/buttons';
 import { UniList } from '@/shared/ui/others';
 import { BgBorderDefault } from '@/shared/ui/wrappers';
-import type { FC } from 'react';
-import { Text, View } from 'react-native';
+
 import { paginationStyles } from './PaginationBar.styles';
+
+import type { FC } from 'react';
 import type { PaginationBarProps } from './PaginationBar.types';
 
 const MAX_VISIBLE_PAGES = 3;
@@ -80,7 +84,7 @@ const PaginationBar: FC<PaginationBarProps> = ({
 						onPress={onPageDec}
 						style={paginationStyles.pageBtn}
 					>
-						<Text>‹</Text>
+						<AntDesign name="arrow-left" size={10} color="black" />
 					</ButtonBase>
 
 					<UniList
@@ -128,7 +132,7 @@ const PaginationBar: FC<PaginationBarProps> = ({
 						onPress={onPageInc}
 						style={paginationStyles.pageBtn}
 					>
-						<Text>›</Text>
+						<AntDesign name="arrow-right" size={10} color="black" />
 					</ButtonBase>
 				</View>
 			</View>
