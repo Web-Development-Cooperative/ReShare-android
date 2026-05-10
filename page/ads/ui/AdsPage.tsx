@@ -2,6 +2,7 @@ import { ActivityIndicator, StatusBar, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { COLOR_BG } from '@/shared/assets/styles/color.styles';
+import { PaginationBar } from '@/shared/ui/others';
 import { UIText14Reg } from '@/shared/ui/paragraphs';
 
 import { useAdsPage } from '../lib/useAdsPage.hool';
@@ -21,6 +22,12 @@ const AdsPage = () => {
 		onFilterChange,
 		listings,
 		isLoading,
+		page,
+		totalPages,
+		totalCount,
+		onPageChange,
+		onPageInc,
+		onPageDec,
 	} = useAdsPage();
 
 	return (
@@ -47,9 +54,18 @@ const AdsPage = () => {
 				) : (
 					<>
 						<UIText14Reg style={styles.resultsCount}>
-							{listings.length} объявлений
+							{totalCount} объявлений
 						</UIText14Reg>
 						<AdsList data={listings} />
+						{totalPages > 1 && (
+							<PaginationBar
+								currentPage={page}
+								maxPage={totalPages}
+								onPageChange={onPageChange}
+								onPageInc={onPageInc}
+								onPageDec={onPageDec}
+							/>
+						)}
 					</>
 				)}
 			</View>

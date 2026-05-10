@@ -16,12 +16,15 @@ import {
 	TRANSFER_TYPE_FILTER_OPTIONS,
 } from '../model/AdsPage.consts';
 
+const PAGE_SIZE = 10;
+
 const useAdsPage = () => {
 	const [search, setSearch] = useState('');
 	const [showFilters, setShowFilters] = useState(false);
 	const [categoryId, setCategoryId] = useState<string | null>(null);
 	const [transferType, setTransferType] = useState<string | null>(null);
 	const [condition, setCondition] = useState<string | null>(null);
+	const [page, setPage] = useState(1);
 
 	const { data, isLoading, isError } = useGetListingsQuery(
 		{
@@ -29,8 +32,8 @@ const useAdsPage = () => {
 			condition: condition ?? undefined,
 			transferType: transferType ?? undefined,
 			searchQuery: search.trim() || undefined,
-			pageNumber: 1,
-			pageSize: 100,
+			pageNumber: page,
+			pageSize: PAGE_SIZE,
 		},
 		{ refetchOnMountOrArgChange: true },
 	);
@@ -39,10 +42,18 @@ const useAdsPage = () => {
 		refetchOnMountOrArgChange: false,
 	});
 
+	const resetPage = () => setPage(1);
+
 	const onFilterChange = (groupId: string, value: string | null) => {
+		resetPage();
 		if (groupId === 'category') setCategoryId(value);
 		else if (groupId === 'type') setTransferType(value);
 		else if (groupId === 'condition') setCondition(value);
+	};
+
+	const onSearch = (text: string) => {
+		setSearch(text);
+		resetPage();
 	};
 
 	const filterGroups: FilterGroup[] = useMemo(
@@ -105,9 +116,12 @@ const useAdsPage = () => {
 			}));
 	}, [data]);
 
+	const totalPages = data?.totalPages ?? 1;
+	const totalCount = data?.totalCount ?? 0;
+
 	return {
 		search,
-		setSearch,
+		setSearch: onSearch,
 		showFilters,
 		setShowFilters,
 		filterGroups,
@@ -115,6 +129,12 @@ const useAdsPage = () => {
 		listings,
 		isLoading,
 		isError,
+		page,
+		totalPages,
+		totalCount,
+		onPageChange: setPage,
+		onPageInc: () => setPage((p) => Math.min(p + 1, totalPages)),
+		onPageDec: () => setPage((p) => Math.max(p - 1, 1)),
 	};
 };
 
