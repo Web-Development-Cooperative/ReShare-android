@@ -1,33 +1,121 @@
-import { useState } from 'react';
-import { FILTER_OPTIONS, MOCK_ADS } from '../model/AdsPage.consts';
+import { useMemo, useState } from 'react';
+
+import {
+	useGetCategoriesQuery,
+	useGetListingsQuery,
+} from '@/entities/listings';
+import {
+	ListingStatus,
+	TransferType,
+} from '@/shared/api/generated/listings-api';
+import { TransferTypeRu } from '@/shared/model/translates.consts';
+
+import type { FilterGroup } from '../model/AdsFilterPanel.types';
+import {
+	CONDITION_FILTER_OPTIONS,
+	TRANSFER_TYPE_FILTER_OPTIONS,
+} from '../model/AdsPage.consts';
 
 const useAdsPage = () => {
 	const [search, setSearch] = useState('');
 	const [showFilters, setShowFilters] = useState(false);
-	const [activeFilter, setActiveFilter] = useState<string | null>(null);
+	const [categoryId, setCategoryId] = useState<string | null>(null);
+	const [transferType, setTransferType] = useState<string | null>(null);
+	const [condition, setCondition] = useState<string | null>(null);
 
-	const filtered = MOCK_ADS.filter((ad) => {
-		const q = search.toLowerCase();
-		const matchSearch =
-			ad.title.toLowerCase().includes(q) ||
-			ad.description.toLowerCase().includes(q);
-		const matchFilter =
-			activeFilter === null ||
-			ad.tags.some((t) => {
-				const opt = FILTER_OPTIONS.find((f) => f.id === activeFilter);
-				return opt ? t.name === opt.label : true;
-			});
-		return matchSearch && matchFilter;
+	const { data, isLoading, isError } = useGetListingsQuery(
+		{
+			categoryId: categoryId ?? undefined,
+			condition: condition ?? undefined,
+			transferType: transferType ?? undefined,
+			searchQuery: search.trim() || undefined,
+			pageNumber: 1,
+			pageSize: 100,
+		},
+		{ refetchOnMountOrArgChange: true },
+	);
+
+	const { data: categoriesData } = useGetCategoriesQuery(undefined, {
+		refetchOnMountOrArgChange: false,
 	});
+
+	const onFilterChange = (groupId: string, value: string | null) => {
+		if (groupId === 'category') setCategoryId(value);
+		else if (groupId === 'type') setTransferType(value);
+		else if (groupId === 'condition') setCondition(value);
+	};
+
+	const filterGroups: FilterGroup[] = useMemo(
+		() => [
+			{
+				id: 'category',
+				label: 'Категория',
+				options:
+					categoriesData?.map((cat) => ({
+						id: cat.id,
+						label: cat.name,
+					})) ?? [],
+				activeValue: categoryId,
+			},
+			{
+				id: 'type',
+				label: 'Тип',
+				options: TRANSFER_TYPE_FILTER_OPTIONS,
+				activeValue: transferType,
+			},
+			{
+				id: 'condition',
+				label: 'Состояние',
+				options: CONDITION_FILTER_OPTIONS,
+				activeValue: condition,
+			},
+		],
+		[categoriesData, categoryId, transferType, condition],
+	);
+
+	const listings = useMemo(() => {
+		const items = data?.items ?? [];
+		return items
+			.filter((item) => item.status !== ListingStatus.Completed)
+			.map((item, idx) => ({
+				id: item.id ?? `listing-${idx}`,
+				thumbnailUrl: item.thumbnailUrl ?? null,
+				title: item.title ?? 'Без названия',
+				author: item.donor
+					? `${item.donor.firstName} ${item.donor.lastName}`
+					: 'Неизвестный автор',
+				description: item.city
+					? `Город: ${item.city}`
+					: 'Город не указан',
+				tags: [
+					{
+						id: `${item.id}-type`,
+						name: item.transferType
+							? TransferTypeRu[
+									item.transferType as keyof typeof TransferType
+								]
+							: 'без типа',
+					},
+					{
+						id: `${item.id}-category`,
+						name: item.category?.name ?? 'Без категории',
+					},
+				],
+				colorIdx: idx % 6,
+			}));
+	}, [data]);
 
 	return {
 		search,
 		setSearch,
 		showFilters,
 		setShowFilters,
-		activeFilter,
-		setActiveFilter,
-		filtered,
+		filterGroups,
+		onFilterChange,
+		listings,
+		isLoading,
+		isError,
 	};
 };
+
 export { useAdsPage };

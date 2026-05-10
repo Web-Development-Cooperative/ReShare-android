@@ -1,11 +1,18 @@
 import { FC } from 'react';
+import { FilterOption } from './AdsPage.consts';
+
+type FilterGroup = {
+	id: 'category' | 'type' | 'condition';
+	label: string;
+	options: FilterOption[];
+	activeValue: string | null;
+};
 
 type AdsFilterPanelProps = {
-	activeFilter: string | null;
-	onFilterChange: (id: string | null) => void;
-	options: Record<'id' | 'label', string>[];
+	filterGroups: FilterGroup[];
+	onFilterChange: (groupId: string, value: string | null) => void;
 };
 
 type IAdsFilterPanel = FC<AdsFilterPanelProps>;
 
-export type { IAdsFilterPanel };
+export type { IAdsFilterPanel, FilterGroup };
