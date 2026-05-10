@@ -1,6 +1,8 @@
+import * as ImagePicker from 'expo-image-picker';
 import { useCallback } from 'react';
 import { Alert } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
+
+import { useGetCategoriesQuery } from '@/entities/listings';
 
 import type {
 	ItemCondition,
@@ -13,6 +15,10 @@ const useRenderStepOne = ({
 	updateFormData,
 	setErrors,
 }: StepProps) => {
+	const { data: categories } = useGetCategoriesQuery();
+	const optionsCategory =
+		categories?.map((c) => ({ value: c.id, label: c.name })) ?? [];
+
 	const updateType = useCallback(
 		(type: TransferType) => {
 			updateFormData('transferType', type);
@@ -103,6 +109,7 @@ const useRenderStepOne = ({
 	);
 
 	return {
+		optionsCategory,
 		updateType,
 		addPhoto,
 		removePhoto,

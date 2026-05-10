@@ -8,7 +8,6 @@ import { UIText14Reg, UIText14SB } from '@/shared/ui/paragraphs';
 
 import { useRenderStepOne } from '../../lib/useRenderStepOne';
 import {
-	CATEGORY_OPTIONS,
 	CONDITION_OPTIONS,
 	TYPE_OPTIONS,
 	TYPE_OPTIONS_EN,
@@ -25,6 +24,7 @@ const RenderStepOne = ({
 	setErrors,
 }: StepProps) => {
 	const {
+		optionsCategory,
 		updateType,
 		addPhoto,
 		removePhoto,
@@ -159,7 +159,7 @@ const RenderStepOne = ({
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Категория *</Text>
 				<Dropdown
-					options={CATEGORY_OPTIONS}
+					options={optionsCategory}
 					value={formData.categoryId}
 					onChange={updateCategory}
 					placeholder="Выберите категорию"

@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import {
+	ActivityIndicator,
 	ScrollView,
 	StatusBar,
 	Text,
@@ -26,6 +27,7 @@ const NewPublication = () => {
 		formData,
 		errors,
 		updateFormData,
+		isPublishing,
 		handleNext,
 		handleBack,
 		handlePublish,
@@ -131,11 +133,16 @@ const NewPublication = () => {
 					<ButtonBase
 						color="brand"
 						onPress={handlePublish}
+						disabled={isPublishing}
 						style={styles.buttonFlex}
 					>
-						<UIText14SB style={styles.buttonLabel}>
-							Опубликовать
-						</UIText14SB>
+						{isPublishing ? (
+							<ActivityIndicator color="#fff" size="small" />
+						) : (
+							<UIText14SB style={styles.buttonLabel}>
+								Опубликовать
+							</UIText14SB>
+						)}
 					</ButtonBase>
 				)}
 				{currentStep === 4 && (
