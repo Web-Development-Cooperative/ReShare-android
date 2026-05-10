@@ -1,9 +1,7 @@
 import {
 	apiTags,
 	baseApi,
-	REFRESH_TOKEN_KEY,
-	saveToken,
-	TOKEN_KEY,
+	saveTokensFromResponse,
 } from '@/shared/api';
 import {
 	AuthChangePasswordUpdateData,
@@ -18,16 +16,23 @@ import {
 
 export const authApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
-		register: builder.mutation<AuthRegisterCreateData, RegisterUserCommand>(
-			{
-				query: (body) => ({
-					url: '/auth/register',
-					method: 'POST',
-					body,
-				}),
-				invalidatesTags: [apiTags.Auth],
+		register: builder.mutation<AuthRegisterCreateData, RegisterUserCommand>({
+			query: (body) => ({
+				url: '/auth/register',
+				method: 'POST',
+				body,
+			}),
+			onQueryStarted: async (_arg, { queryFulfilled }) => {
+				try {
+					const { meta } = await queryFulfilled;
+					// Токены приходят в Set-Cookie — сохраняем из заголовков ответа
+					await saveTokensFromResponse(meta?.response);
+				} catch {
+					// ошибка обрабатывается в месте вызова
+				}
 			},
-		),
+			invalidatesTags: [apiTags.Auth, apiTags.User],
+		}),
 		login: builder.mutation<AuthLoginCreateData, LoginUserCommand>({
 			query: (body) => ({
 				url: '/auth/login',
@@ -36,13 +41,9 @@ export const authApi = baseApi.injectEndpoints({
 			}),
 			onQueryStarted: async (_arg, { queryFulfilled }) => {
 				try {
-					const { data } = await queryFulfilled;
-					if (data?.accessToken) {
-						await saveToken(TOKEN_KEY, data.accessToken);
-					}
-					if (data?.refreshToken) {
-						await saveToken(REFRESH_TOKEN_KEY, data.refreshToken);
-					}
+					const { meta } = await queryFulfilled;
+					// Токены приходят в Set-Cookie — сохраняем из заголовков ответа
+					await saveTokensFromResponse(meta?.response);
 				} catch {
 					// ошибка обрабатывается в месте вызова
 				}

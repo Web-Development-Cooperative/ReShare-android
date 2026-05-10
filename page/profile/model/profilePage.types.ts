@@ -1,3 +1,5 @@
+import type { UserProfileDto } from '@/shared/api/generated/users-api';
+
 type Icon = 'package-variant-closed' | 'leaf' | 'autorenew';
 type Metric = {
 	id: string;
@@ -16,4 +18,8 @@ type Ad = {
 	colorIdx: number;
 };
 
-export type { Metric, Tab, Ad };
+type ProfileHeaderProps = {
+	profile?: UserProfileDto;
+};
+
+export type { Ad, Metric, ProfileHeaderProps, Tab };

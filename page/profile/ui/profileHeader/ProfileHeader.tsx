@@ -7,21 +7,34 @@ import { Avatar, Rating } from '@/shared/ui/others';
 import { UIText12Reg, UIText14SB } from '@/shared/ui/paragraphs';
 import { BgBorderDefault } from '@/shared/ui/wrappers';
 
+import type { ProfileHeaderProps } from '../../model/profilePage.types';
 import { styles } from './ProfileHeader.styles';
 
-const ProfileHeader = () => {
+const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
+	const fullName = profile
+		? `${profile.firstName} ${profile.lastName}`
+		: '...';
+
+	const since = profile ? new Date(profile.createdAt).getFullYear() : '...';
+
 	return (
 		<BgBorderDefault style={styles.card}>
 			<View style={styles.row}>
-				<Avatar shape="square" size="huge" src={undefined} />
+				<Avatar
+					shape="square"
+					size="huge"
+					src={profile?.avatarUrl ?? undefined}
+				/>
 				<View style={styles.info}>
-					<UIText14SB>Аполлинария Владимировна</UIText14SB>
-					<Rating rating={4.3} size="medium" right />
+					<UIText14SB>{fullName}</UIText14SB>
+					<Rating rating={profile?.rating ?? 0} size="medium" right />
 					<TouchableOpacity>
-						<UIText12Reg style={styles.link}>4 отзыва</UIText12Reg>
+						<UIText12Reg style={styles.link}>
+							{profile?.reviewCount ?? 0} отзыва
+						</UIText12Reg>
 					</TouchableOpacity>
 					<UIText12Reg style={styles.date}>
-						На платформе с 2024
+						На платформе с {since}
 					</UIText12Reg>
 				</View>
 			</View>

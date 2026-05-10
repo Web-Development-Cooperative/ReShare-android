@@ -3,6 +3,7 @@ export { baseQuery, BASE_API_URL } from './baseQuery';
 export {
 	baseQueryWithAuth,
 	saveToken,
+	saveTokensFromResponse,
 	getToken,
 	deleteToken,
 	setUnauthorizedHandler,
