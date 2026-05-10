@@ -20,8 +20,6 @@ const useProfilePage = () => {
 		refetch,
 	} = useGetMyProfileQuery();
 
-	console.log(profile);
-
 	const metrics: Metric[] = useMemo(
 		() => [
 			{

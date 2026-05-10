@@ -62,7 +62,6 @@ const useRegistration = ({ onSuccess }: UseRegistrationOptions = {}) => {
 
 			router.replace('/');
 		} catch (err: unknown) {
-			console.log(err);
 			const error = err as {
 				status?: number;
 				data?: { detail?: string; title?: string };
