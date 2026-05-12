@@ -40,8 +40,6 @@ const MessagesPage = () => {
 				})
 			: '';
 
-		console.log(item.lastMessage, user?.firstName);
-
 		return (
 			<TouchableOpacity
 				style={styles.chatRow}

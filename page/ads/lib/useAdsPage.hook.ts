@@ -51,6 +51,13 @@ const useAdsPage = () => {
 		else if (groupId === 'condition') setCondition(value);
 	};
 
+	const onResetFilters = () => {
+		resetPage();
+		setCategoryId(null);
+		setTransferType(null);
+		setCondition(null);
+	};
+
 	const onSearch = (text: string) => {
 		setSearch(text);
 		resetPage();
@@ -126,6 +133,7 @@ const useAdsPage = () => {
 		setShowFilters,
 		filterGroups,
 		onFilterChange,
+		onResetFilters,
 		listings,
 		isLoading,
 		isError,
