@@ -1,6 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useRef, useState } from 'react';
 import {
+	Dimensions,
 	Image,
+	type NativeScrollEvent,
+	type NativeSyntheticEvent,
 	ScrollView,
 	StatusBar,
 	Text,
@@ -9,10 +13,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { COLOR_BASE, COLOR_BG } from '@/shared/assets/styles/color.styles';
+import { COLOR_BASE } from '@/shared/assets/styles/color.styles';
 import { ButtonBase } from '@/shared/ui/buttons';
 import { InputBase, TextareaBase } from '@/shared/ui/inputs';
-import { Avatar, Dropdown, Rating, UniList } from '@/shared/ui/others';
+import { Avatar, Dropdown, Rating } from '@/shared/ui/others';
 import {
 	Heading24,
 	UIText12Reg,
@@ -34,6 +38,8 @@ import {
 } from '../model/adPage.consts';
 
 import { styles } from './AdPage.styles';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const TRANSFER_METHOD_OPTIONS = [
 	{ label: 'Лично', value: 'InPerson' },
@@ -60,103 +66,126 @@ const AdPage = () => {
 		handleCancelEdit,
 	} = useAdPage();
 
-	return (
-		<SafeAreaView style={styles.safe}>
-			<StatusBar
-				barStyle="dark-content"
-				backgroundColor={COLOR_BG['bg-default']}
-			/>
+	const allPhotos = [
+		...(mainPhoto ? [{ url: mainPhoto }] : []),
+		...otherPhotos,
+	];
 
-			{/* Header */}
-			<View style={styles.header}>
-				<TouchableOpacity onPress={() => router.back()}>
-					<Ionicons name="arrow-back" size={24} color="#000" />
-				</TouchableOpacity>
-				<View style={styles.headerRight}>
-					<ButtonBase color="outline" style={styles.headerBtn}>
-						<Ionicons name="share-outline" size={16} color="#000" />
-						<UIText14SB>Поделиться</UIText14SB>
-					</ButtonBase>
-					<ButtonBase color="outline" style={styles.headerBtn}>
-						<Ionicons name="heart-outline" size={16} color="#000" />
-						<UIText14SB>В избранное</UIText14SB>
-					</ButtonBase>
-				</View>
-			</View>
+	const [photoIndex, setPhotoIndex] = useState(0);
+	const photoScrollRef = useRef<ScrollView>(null);
+
+	const onPhotoScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+		const idx = Math.round(e.nativeEvent.contentOffset.x / SCREEN_WIDTH);
+		setPhotoIndex(idx);
+	};
+
+	return (
+		<SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+			<StatusBar
+				barStyle="light-content"
+				backgroundColor="transparent"
+				translucent
+			/>
 
 			<ScrollView
 				style={styles.scroll}
 				contentContainerStyle={styles.scrollContent}
 				showsVerticalScrollIndicator={false}
 			>
-				{/* Main photo */}
-				<Image
-					source={{ uri: mainPhoto }}
-					style={styles.mainPhoto}
-					resizeMode="cover"
-				/>
-
-				{/* Mini photos strip */}
-				{otherPhotos.length > 0 && (
+				{/* Photo carousel */}
+				<View>
 					<ScrollView
+						ref={photoScrollRef}
 						horizontal
+						pagingEnabled
 						showsHorizontalScrollIndicator={false}
-						contentContainerStyle={styles.photoStrip}
+						onScroll={onPhotoScroll}
+						scrollEventThrottle={16}
 					>
-						<UniList
-							style={{ flexDirection: 'row', gap: 8 }}
-							items={otherPhotos}
-							renderItem={(item) => (
+						{allPhotos.length > 0 ? (
+							allPhotos.map((photo, idx) => (
 								<Image
-									source={{ uri: item.url }}
-									style={styles.miniPhoto}
+									key={idx}
+									source={{ uri: photo.url }}
+									style={styles.carouselPhoto}
 									resizeMode="cover"
 								/>
-							)}
-						/>
-					</ScrollView>
-				)}
-
-				{/* Eco block */}
-				<View style={styles.ecoBlock}>
-					<View style={styles.ecoHeader}>
-						<View style={styles.ecoIconWrapper}>
-							<Ionicons
-								name="leaf"
-								size={20}
-								color={COLOR_BASE['green-600']}
+							))
+						) : (
+							<View
+								style={[
+									styles.carouselPhoto,
+									styles.photoPlaceholder,
+								]}
 							/>
-						</View>
-						<View style={styles.ecoHeaderTexts}>
-							<Text style={styles.ecoTitle}>
-								Экологический эффект
-							</Text>
-							<Text style={styles.ecoSubtitle}>
-								Примерный расчет
-							</Text>
+						)}
+					</ScrollView>
+
+					{/* Header overlay */}
+					<View style={styles.headerOverlay}>
+						<TouchableOpacity
+							style={styles.headerIconBtn}
+							onPress={() => router.back()}
+						>
+							<Ionicons
+								name="arrow-back"
+								size={22}
+								color="#fff"
+							/>
+						</TouchableOpacity>
+						<View style={styles.headerRight}>
+							<TouchableOpacity style={styles.headerIconBtn}>
+								<Ionicons
+									name="share-outline"
+									size={22}
+									color="#fff"
+								/>
+							</TouchableOpacity>
+							<TouchableOpacity style={styles.headerIconBtn}>
+								<Ionicons
+									name="heart-outline"
+									size={22}
+									color="#fff"
+								/>
+							</TouchableOpacity>
 						</View>
 					</View>
-					<View style={styles.ecoMetrics}>
-						{allMetrics.map((m) => (
-							<View key={m.id} style={styles.metricItem}>
-								<Heading24
-									style={{ color: COLOR_BASE['green-600'] }}
-								>
-									{m.value} {m.title}
-								</Heading24>
-								<Text style={styles.metricDesc}>
-									{m.description}
-								</Text>
-							</View>
-						))}
-					</View>
+
+					{/* Pagination dots */}
+					{allPhotos.length > 1 && (
+						<View style={styles.dotsRow}>
+							{allPhotos.map((_, idx) => (
+								<View
+									key={idx}
+									style={[
+										styles.dotIndicator,
+										idx === photoIndex &&
+											styles.dotIndicatorActive,
+									]}
+								/>
+							))}
+						</View>
+					)}
+
+					{/* Photo counter badge */}
+					{allPhotos.length > 1 && (
+						<View style={styles.photoCounter}>
+							<Ionicons
+								name="images-outline"
+								size={12}
+								color="#fff"
+							/>
+							<Text style={styles.photoCounterText}>
+								{photoIndex + 1} / {allPhotos.length}
+							</Text>
+						</View>
+					)}
 				</View>
 
-				{/* Main card */}
-				<View style={styles.card}>
+				{/* Content card */}
+				<View style={styles.contentCard}>
 					{isEditMode ? (
 						<>
-							{/* Edit form */}
 							<InputBase
 								textLabel="Название"
 								value={editForm.title}
@@ -227,7 +256,6 @@ const AdPage = () => {
 								}
 								helper={editErrors.weightGrams}
 							/>
-							{/* Save / Cancel */}
 							<View style={styles.actionsRow}>
 								<ButtonBase
 									color="brand"
@@ -270,15 +298,27 @@ const AdPage = () => {
 								</View>
 							)}
 
-							{/* Description */}
-							<View style={styles.section}>
-								<Text style={styles.sectionTitle}>
-									Описание
-								</Text>
-								<UIText14Reg style={styles.sectionText}>
-									{data?.description ?? FALLBACK_DESCRIPTION}
+							{/* Location */}
+							<View style={styles.locationRow}>
+								<Ionicons
+									name="location-outline"
+									size={15}
+									color={COLOR_BASE['slate-grey']}
+								/>
+								<UIText14Reg style={styles.locationText}>
+									{data?.location?.city ?? FALLBACK_LOCATION}
 								</UIText14Reg>
 							</View>
+							<TouchableOpacity>
+								<UIText14SB style={styles.mapLink}>
+									Показать на карте
+								</UIText14SB>
+							</TouchableOpacity>
+
+							{/* Description */}
+							<UIText14Reg style={styles.description}>
+								{data?.description ?? FALLBACK_DESCRIPTION}
+							</UIText14Reg>
 
 							{/* Transfer method */}
 							<View style={styles.section}>
@@ -293,7 +333,66 @@ const AdPage = () => {
 						</>
 					)}
 
-					{/* Author */}
+					{/* Action buttons */}
+					<View style={styles.actionsRow}>
+						{settingsButtons.map((btn) => (
+							<ButtonBase
+								key={btn.id}
+								color={btn.color}
+								style={styles.actionBtn}
+								onPress={btn.onPress}
+							>
+								<UIText14SB
+									style={
+										btn.color === 'brand'
+											? { color: '#fff' }
+											: undefined
+									}
+								>
+									{btn.text}
+								</UIText14SB>
+							</ButtonBase>
+						))}
+					</View>
+
+					{/* Eco block */}
+					<View style={styles.ecoBlock}>
+						<View style={styles.ecoHeader}>
+							<View style={styles.ecoIconWrapper}>
+								<Ionicons
+									name="leaf"
+									size={20}
+									color={COLOR_BASE['green-600']}
+								/>
+							</View>
+							<View style={styles.ecoHeaderTexts}>
+								<Text style={styles.ecoTitle}>
+									Экологический эффект
+								</Text>
+								<Text style={styles.ecoSubtitle}>
+									Примерный расчет
+								</Text>
+							</View>
+						</View>
+						<View style={styles.ecoMetrics}>
+							{allMetrics.map((m) => (
+								<View key={m.id} style={styles.metricItem}>
+									<Heading24
+										style={{
+											color: COLOR_BASE['green-600'],
+										}}
+									>
+										{m.value} {m.title}
+									</Heading24>
+									<Text style={styles.metricDesc}>
+										{m.description}
+									</Text>
+								</View>
+							))}
+						</View>
+					</View>
+
+					{/* Author block */}
 					<View style={styles.authorBlock}>
 						<Avatar
 							src={donor?.avatarUrl ?? undefined}
@@ -328,43 +427,13 @@ const AdPage = () => {
 						</View>
 					</View>
 
-					{/* Action buttons */}
-					<View style={styles.actionsRow}>
-						{settingsButtons.map((btn) => (
-							<ButtonBase
-								key={btn.id}
-								color={btn.color}
-								style={styles.actionBtn}
-								onPress={btn.onPress}
-							>
-								<UIText14SB
-									style={
-										btn.color === 'brand'
-											? { color: '#fff' }
-											: undefined
-									}
-								>
-									{btn.text}
-								</UIText14SB>
-							</ButtonBase>
-						))}
-					</View>
-
-					{/* Location */}
-					<View style={styles.section}>
-						<Text style={styles.sectionTitle}>Местоположение</Text>
-						<UIText14Reg style={styles.sectionText}>
-							{data?.location?.city ?? FALLBACK_LOCATION}
-						</UIText14Reg>
-					</View>
-
 					{/* Footer */}
 					<View style={styles.footerRow}>
 						<Text style={styles.footerText}>
 							Опубликовано{' '}
 							{data?.createdAt?.split('T')[0] ?? FALLBACK_DATE}
 						</Text>
-						<Text style={styles.dot}>•</Text>
+						<Text style={styles.footerDot}>•</Text>
 						<Text style={styles.footerText}>
 							{data?.viewCount ?? FALLBACK_VIEWS} просмотров
 						</Text>
