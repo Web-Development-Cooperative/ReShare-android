@@ -4,62 +4,167 @@ import {
 	COLOR_BORDER,
 	COLOR_TEXT,
 } from '@/shared/assets/styles/color.styles';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
 	safe: {
 		flex: 1,
-		backgroundColor: COLOR_BG['bg-default'],
+		backgroundColor: '#000',
 	},
 	scroll: {
 		flex: 1,
+		backgroundColor: COLOR_BG['bg-default'],
 	},
 	scrollContent: {
-		paddingBottom: 32,
+		paddingBottom: 40,
 	},
 
-	// Header
-	header: {
+	// Photo carousel
+	carouselPhoto: {
+		width: SCREEN_WIDTH,
+		height: 300,
+	},
+	photoPlaceholder: {
+		backgroundColor: COLOR_BASE['black-15a'],
+	},
+
+	// Header overlay on photo
+	headerOverlay: {
+		position: 'absolute',
+		top: 0,
+		left: 0,
+		right: 0,
 		flexDirection: 'row',
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		paddingHorizontal: 16,
-		paddingVertical: 12,
-		borderBottomWidth: 1,
-		borderBottomColor: COLOR_BORDER['border-default'],
+		paddingTop: 12,
+		paddingBottom: 8,
 	},
 	headerRight: {
 		flexDirection: 'row',
 		gap: 8,
 	},
-	headerBtn: {
+	headerIconBtn: {
+		width: 36,
+		height: 36,
+		borderRadius: 18,
+		backgroundColor: 'rgba(0,0,0,0.35)',
+		alignItems: 'center',
+		justifyContent: 'center',
+	},
+
+	// Pagination dots
+	dotsRow: {
+		position: 'absolute',
+		bottom: 10,
+		left: 0,
+		right: 0,
+		flexDirection: 'row',
+		justifyContent: 'center',
+		gap: 5,
+	},
+	dotIndicator: {
+		width: 6,
+		height: 6,
+		borderRadius: 3,
+		backgroundColor: 'rgba(255,255,255,0.5)',
+	},
+	dotIndicatorActive: {
+		width: 18,
+		backgroundColor: '#fff',
+	},
+
+	// Photo counter badge
+	photoCounter: {
+		position: 'absolute',
+		bottom: 36,
+		right: 14,
+		flexDirection: 'row',
+		alignItems: 'center',
+		gap: 4,
+		backgroundColor: 'rgba(0,0,0,0.45)',
+		paddingHorizontal: 8,
+		paddingVertical: 4,
+		borderRadius: 12,
+	},
+	photoCounterText: {
+		color: '#fff',
+		fontSize: 12,
+		fontWeight: '500',
+	},
+
+	// Content card (white block below photo)
+	contentCard: {
+		backgroundColor: COLOR_BG['bg-default'],
+		borderTopLeftRadius: 20,
+		borderTopRightRadius: 20,
+		marginTop: -20,
+		paddingHorizontal: 16,
+		paddingTop: 20,
+		paddingBottom: 8,
+		gap: 14,
+	},
+
+	title: {
+		fontSize: 22,
+		fontWeight: '700',
+		color: COLOR_TEXT['text-black'],
+	},
+
+	// Tags
+	tagsRow: {
+		flexDirection: 'row',
+		flexWrap: 'wrap',
+		gap: 6,
+	},
+	tag: {
+		paddingHorizontal: 10,
+		paddingVertical: 4,
+		borderRadius: 20,
+		borderWidth: 1,
+		borderColor: COLOR_BORDER['border-default'],
+		backgroundColor: COLOR_BG['bg-default'],
+	},
+
+	// Location
+	locationRow: {
 		flexDirection: 'row',
 		alignItems: 'center',
 		gap: 4,
 	},
+	locationText: {
+		color: COLOR_BASE['slate-grey'],
+	},
+	mapLink: {
+		color: COLOR_TEXT['text-colored-brand'],
+	},
 
-	// Photos
-	mainPhoto: {
-		width: '100%',
-		height: 260,
+	// Description
+	description: {
+		color: COLOR_TEXT['text-primary'],
+		lineHeight: 22,
 	},
-	photoStrip: {
-		paddingHorizontal: 16,
-		paddingVertical: 10,
-		gap: 8,
+
+	// Section
+	section: {
+		gap: 4,
 	},
-	miniPhoto: {
-		width: 64,
-		height: 64,
-		borderRadius: 8,
-		borderWidth: 1,
-		borderColor: COLOR_BORDER['border-default'],
+	sectionTitle: {
+		fontSize: 15,
+		fontWeight: '600',
+		color: COLOR_TEXT['text-primary'],
+	},
+	sectionText: {
+		fontSize: 14,
+		color: COLOR_TEXT['text-secondary'],
+		lineHeight: 20,
 	},
 
 	// Eco block
 	ecoBlock: {
-		marginHorizontal: 16,
-		marginTop: 12,
 		borderRadius: 12,
 		borderWidth: 1,
 		borderColor: COLOR_BORDER['border-subtle-positive'],
@@ -103,62 +208,10 @@ const styles = StyleSheet.create({
 		minWidth: '40%',
 		gap: 2,
 	},
-	metricValue: {
-		fontSize: 18,
-		fontWeight: '700',
-		color: COLOR_BASE['green-600'],
-	},
 	metricDesc: {
 		fontSize: 12,
 		color: COLOR_BASE['green-600'],
 		opacity: 0.8,
-	},
-
-	// Main card
-	card: {
-		marginHorizontal: 16,
-		marginTop: 14,
-		borderRadius: 12,
-		borderWidth: 1,
-		borderColor: COLOR_BORDER['border-default'],
-		backgroundColor: COLOR_BG['bg-surface-1'],
-		padding: 16,
-		gap: 14,
-	},
-	title: {
-		fontSize: 20,
-		fontWeight: '700',
-		color: COLOR_TEXT['text-primary'],
-	},
-
-	// Tags
-	tagsRow: {
-		flexDirection: 'row',
-		flexWrap: 'wrap',
-		gap: 6,
-	},
-	tag: {
-		paddingHorizontal: 10,
-		paddingVertical: 4,
-		borderRadius: 20,
-		borderWidth: 1,
-		borderColor: COLOR_BORDER['border-default'],
-		backgroundColor: COLOR_BG['bg-default'],
-	},
-
-	// Section
-	section: {
-		gap: 4,
-	},
-	sectionTitle: {
-		fontSize: 15,
-		fontWeight: '600',
-		color: COLOR_TEXT['text-primary'],
-	},
-	sectionText: {
-		fontSize: 14,
-		color: COLOR_TEXT['text-secondary'],
-		lineHeight: 20,
 	},
 
 	// Author
@@ -170,7 +223,7 @@ const styles = StyleSheet.create({
 		borderRadius: 10,
 		borderWidth: 1,
 		borderColor: COLOR_BORDER['border-default'],
-		backgroundColor: COLOR_BG['bg-default'],
+		backgroundColor: COLOR_BG['bg-surface-1'],
 	},
 	authorInfo: {
 		flex: 1,
@@ -195,12 +248,13 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 		gap: 6,
 		flexWrap: 'wrap',
+		paddingTop: 4,
 	},
 	footerText: {
 		fontSize: 13,
 		color: COLOR_TEXT['text-secondary'],
 	},
-	dot: {
+	footerDot: {
 		fontSize: 13,
 		color: COLOR_TEXT['text-secondary'],
 	},
