@@ -93,7 +93,6 @@ const useAdPage = () => {
 			weightGrams:
 				data?.weightGrams != null ? String(data.weightGrams) : '',
 		});
-		console.log(33);
 		setEditErrors({});
 		setIsEditMode(true);
 	};

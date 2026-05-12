@@ -1,3 +1,8 @@
+import {
+	COLOR_BASE,
+	COLOR_BG,
+	COLOR_BORDER,
+} from '@/shared/assets/styles/color.styles';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 
@@ -5,11 +10,11 @@ export default function MainLayout() {
 	return (
 		<Tabs
 			screenOptions={{
-				tabBarActiveTintColor: '#22C55E',
-				tabBarInactiveTintColor: 'rgba(0,0,0,0.4)',
+				tabBarActiveTintColor: COLOR_BASE['brand-default'],
+				tabBarInactiveTintColor: COLOR_BASE['black-50a'],
 				tabBarStyle: {
-					backgroundColor: '#FFFFFF',
-					borderTopColor: 'rgba(0,0,0,0.1)',
+					backgroundColor: COLOR_BG['bg-default'],
+					borderTopColor: COLOR_BORDER['border-default'],
 					borderTopWidth: 1,
 					height: 60,
 					paddingBottom: 8,

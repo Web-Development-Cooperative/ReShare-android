@@ -1,10 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { View } from 'react-native';
 
+import { COLOR_TEXT } from '@/shared/assets/styles/color.styles';
 import { ButtonBase } from '@/shared/ui/buttons';
 import { InputBase } from '@/shared/ui/inputs';
-import { UIText14SB } from '@/shared/ui/paragraphs';
-import { COLOR_TEXT } from '@/shared/assets/styles/color.styles';
 
 import { styles } from './AdsSearchRow.styles';
 
@@ -40,22 +39,13 @@ const AdsSearchRow: IAdsSearchRow = ({
 			>
 				<Ionicons
 					name="options-outline"
-					size={18}
+					size={16}
 					color={
 						showFilters
 							? COLOR_TEXT['text-primary-inverse']
 							: COLOR_TEXT['text-primary']
 					}
 				/>
-				<UIText14SB
-					style={
-						showFilters
-							? styles.filterBtnTextActive
-							: styles.filterBtnText
-					}
-				>
-					Фильтры
-				</UIText14SB>
 			</ButtonBase>
 		</View>
 	);
