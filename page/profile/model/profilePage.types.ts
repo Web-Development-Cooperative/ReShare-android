@@ -12,10 +12,11 @@ type Tab = { id: string; label: string };
 type Ad = {
 	id: string;
 	title: string;
+	author: string;
 	description: string;
 	tags: { id: string; name: string }[];
-	status: string;
 	colorIdx: number;
+	thumbnailUrl?: string | null;
 };
 
 type ProfileHeaderProps = {

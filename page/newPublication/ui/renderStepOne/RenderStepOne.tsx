@@ -37,7 +37,6 @@ const RenderStepOne = ({
 
 	return (
 		<View style={{ gap: 20 }}>
-			{/* Transfer Type */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Тип объявления *</Text>
 				<View style={stepStyles.typeButtonsRow}>
@@ -73,8 +72,6 @@ const RenderStepOne = ({
 					</Text>
 				)}
 			</View>
-
-			{/* Photos */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Фотографии *</Text>
 				<ScrollView
@@ -129,8 +126,6 @@ const RenderStepOne = ({
 					<Text style={stepStyles.errorText}>{errors.photos}</Text>
 				)}
 			</View>
-
-			{/* Title */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Название *</Text>
 				<InputBase
@@ -141,8 +136,6 @@ const RenderStepOne = ({
 					helper={errors.title}
 				/>
 			</View>
-
-			{/* Weight */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Вес (кг) *</Text>
 				<InputBase
@@ -154,8 +147,6 @@ const RenderStepOne = ({
 					helper={errors.weightGrams}
 				/>
 			</View>
-
-			{/* Category */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Категория *</Text>
 				<Dropdown
@@ -170,8 +161,6 @@ const RenderStepOne = ({
 					</Text>
 				)}
 			</View>
-
-			{/* Condition */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Состояние вещи</Text>
 				<Dropdown
@@ -184,8 +173,6 @@ const RenderStepOne = ({
 					<Text style={stepStyles.errorText}>{errors.condition}</Text>
 				)}
 			</View>
-
-			{/* Description */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Описание *</Text>
 				<TextareaBase

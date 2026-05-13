@@ -18,7 +18,7 @@ function AdCard({ item }: { item: Record<string, any> }) {
 	const handlePress = item.id
 		? () =>
 				router.push({
-					pathname: '/(main)/ad/[id]' as any,
+					pathname: '/(main)/ads/[id]' as any,
 					params: { id: item.id },
 				})
 		: undefined;

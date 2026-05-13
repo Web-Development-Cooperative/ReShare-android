@@ -13,6 +13,7 @@ export { FilterChip } from './filterChip/FilterChip';
 export { PaginationBar } from './paginationBar/PaginationBar';
 export { Rating } from './rating/Rating';
 export { UniList } from './uniList/UniList';
+export { AdsList } from './adsList/AdsList';
 
 export type { ActionButton } from './adActions/AdActions.types';
 export type { EditForm } from './adEditForm/AdEditForm.types';

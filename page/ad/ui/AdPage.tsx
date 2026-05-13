@@ -41,6 +41,7 @@ const AdPage = () => {
 		editForm,
 		editErrors,
 		isSaving,
+		handleShare,
 		handleEditFormChange,
 		handleSaveEdit,
 		handleCancelEdit,
@@ -53,7 +54,7 @@ const AdPage = () => {
 				backgroundColor="transparent"
 				translucent
 			/>
-			<AdHeader />
+			<AdHeader onShare={handleShare} />
 			<ScrollView
 				style={styles.scroll}
 				contentContainerStyle={styles.scrollContent}

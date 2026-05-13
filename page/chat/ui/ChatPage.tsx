@@ -37,8 +37,6 @@ const ChatPage = () => {
 	} = useChatPage();
 
 	const flatListRef = useRef<FlatList<Message>>(null);
-
-	// Прокрутка вниз при появлении новых сообщений
 	useEffect(() => {
 		if (messages.length > 0) {
 			setTimeout(
@@ -47,8 +45,6 @@ const ChatPage = () => {
 			);
 		}
 	}, [messages.length]);
-
-	// Отмечаем прочитанным при открытии
 	useEffect(() => {
 		handleMarkRead();
 	}, [handleMarkRead]);
@@ -61,7 +57,6 @@ const ChatPage = () => {
 
 	const renderMessage = ({ item }: { item: Message }) => (
 		<View style={[styles.msgRow, item.isOwn && styles.msgRowOwn]}>
-			{/* Avatar */}
 			{item.senderAvatar ? (
 				<Image
 					source={{ uri: item.senderAvatar }}
@@ -71,8 +66,6 @@ const ChatPage = () => {
 			) : (
 				<View style={styles.msgAvatar} />
 			)}
-
-			{/* Body */}
 			<View style={[styles.msgBody, item.isOwn && styles.msgBodyOwn]}>
 				<View
 					style={[
@@ -101,8 +94,6 @@ const ChatPage = () => {
 				barStyle="dark-content"
 				backgroundColor={COLOR_BG['bg-default']}
 			/>
-
-			{/* Header */}
 			<View style={styles.header}>
 				<TouchableOpacity
 					style={styles.backBtn}
@@ -140,7 +131,6 @@ const ChatPage = () => {
 				behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
 				keyboardVerticalOffset={0}
 			>
-				{/* Messages */}
 				{isLoading ? (
 					<ActivityIndicator
 						style={styles.loader}
@@ -162,8 +152,6 @@ const ChatPage = () => {
 						}
 					/>
 				)}
-
-				{/* Footer */}
 				<View style={styles.footer}>
 					<View style={styles.inputRow}>
 						<TextInput

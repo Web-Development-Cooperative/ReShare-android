@@ -5,7 +5,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { styles } from './AdHeader.styles';
 
-const AdHeader = () => {
+type AdHeaderProps = {
+	onShare?: () => void;
+};
+
+const AdHeader = ({ onShare }: AdHeaderProps) => {
 	const insets = useSafeAreaInsets();
 	return (
 		<View style={[styles.headerOverlay, { paddingTop: insets.top + 12 }]}>
@@ -16,7 +20,10 @@ const AdHeader = () => {
 				<Ionicons name="arrow-back" size={22} color="#fff" />
 			</TouchableOpacity>
 			<View style={styles.headerRight}>
-				<TouchableOpacity style={styles.headerIconBtn}>
+				<TouchableOpacity
+					style={styles.headerIconBtn}
+					onPress={onShare}
+				>
 					<Ionicons name="share-outline" size={22} color="#fff" />
 				</TouchableOpacity>
 				<TouchableOpacity style={styles.headerIconBtn}>

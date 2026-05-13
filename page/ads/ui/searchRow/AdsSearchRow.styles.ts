@@ -18,13 +18,6 @@ const styles = StyleSheet.create({
 	},
 	filterBtnText: { color: COLOR_TEXT['text-primary'] },
 	filterBtnTextActive: { color: COLOR_TEXT['text-primary-inverse'] },
-
-	// searchRow: {
-	// 	flexDirection: 'row',
-	// 	gap: 10,
-	// 	alignItems: 'center',
-	// 	marginBottom: 12,
-	// },
 });
 
 export { styles };
