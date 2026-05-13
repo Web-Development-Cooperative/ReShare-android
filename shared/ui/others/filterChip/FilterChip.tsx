@@ -1,11 +1,11 @@
 import { UIText12Reg } from '@/shared/ui/paragraphs';
 import { TouchableOpacity } from 'react-native';
 
-import { styles } from './AdsFilterChip.styles';
+import { styles } from './FilterChip.styles';
 
-import type { IAdsFilterChip } from '../../model/AdsFilterChip.types';
+import type { IFilterChip } from './FilterChip.types';
 
-export const AdsFilterChip: IAdsFilterChip = ({ label, isActive, onPress }) => {
+const FilterChip: IFilterChip = ({ label, isActive, onPress }) => {
 	return (
 		<TouchableOpacity
 			style={[styles.chip, isActive && styles.chipActive]}
@@ -19,3 +19,5 @@ export const AdsFilterChip: IAdsFilterChip = ({ label, isActive, onPress }) => {
 		</TouchableOpacity>
 	);
 };
+
+export { FilterChip };

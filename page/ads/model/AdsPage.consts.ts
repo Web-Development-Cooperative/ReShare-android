@@ -6,8 +6,7 @@ import {
 	ItemConditionRu,
 	TransferTypeRu,
 } from '@/shared/model/translates.consts';
-
-type FilterOption = { id: string; label: string };
+import type { FilterOption } from '@/shared/model/types';
 
 const TRANSFER_TYPE_FILTER_OPTIONS: FilterOption[] = (
 	Object.keys(TransferType) as (keyof typeof TransferType)[]

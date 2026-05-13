@@ -1,25 +1,20 @@
-import { useEffect, useMemo, useRef } from 'react';
 import {
 	Animated,
 	Modal,
-	PanResponder,
 	Pressable,
 	ScrollView,
 	TouchableOpacity,
 	View,
 } from 'react-native';
 
+import { FilterChip } from '@/shared/ui/others';
 import { Paragraph16Reg, UIText14SB } from '@/shared/ui/paragraphs';
 
-import { AdsFilterChip } from '../adsFilterChip/AdsFilterChip';
+import { useAdsFilterBottomSheet } from '../lib/useAdsFilterBottomSheet.hook';
 
 import { styles } from './AdsFilterBottomSheet.styles';
 
-import type { IAdsFilterBottomSheet } from '../../model/AdsFilterBottomSheet.types';
-
-const SHEET_HEIGHT = 420;
-const SWIPE_THRESHOLD = 100;
-const SWIPE_VELOCITY_THRESHOLD = 0.5;
+import type { IAdsFilterBottomSheet } from '../model/adsFilterBottomSheet.types';
 
 const AdsFilterBottomSheet: IAdsFilterBottomSheet = ({
 	visible,
@@ -29,63 +24,11 @@ const AdsFilterBottomSheet: IAdsFilterBottomSheet = ({
 	onFilterChange,
 	totalCount,
 }) => {
-	const slideY = useRef(new Animated.Value(SHEET_HEIGHT)).current;
-	const dragY = useRef(new Animated.Value(0)).current;
-
-	const combinedY = useMemo(
-		() => Animated.add(slideY, dragY),
-		[slideY, dragY],
-	);
-
-	const closeWithAnimation = () => {
-		Animated.timing(slideY, {
-			toValue: SHEET_HEIGHT,
-			duration: 220,
-			useNativeDriver: true,
-		}).start(() => {
-			dragY.setValue(0);
-			onClose();
+	const { combinedY, panResponder, closeWithAnimation } =
+		useAdsFilterBottomSheet({
+			onClose,
+			visible,
 		});
-	};
-
-	useEffect(() => {
-		if (visible) {
-			dragY.setValue(0);
-			Animated.timing(slideY, {
-				toValue: 0,
-				duration: 300,
-				useNativeDriver: true,
-			}).start();
-		} else {
-			slideY.setValue(SHEET_HEIGHT);
-		}
-	}, [visible, slideY, dragY]);
-
-	const panResponder = useRef(
-		PanResponder.create({
-			onStartShouldSetPanResponder: () => true,
-			onMoveShouldSetPanResponder: (_, gs) => gs.dy > 5,
-			onPanResponderMove: (_, gs) => {
-				if (gs.dy > 0) {
-					dragY.setValue(gs.dy);
-				}
-			},
-			onPanResponderRelease: (_, gs) => {
-				if (
-					gs.dy > SWIPE_THRESHOLD ||
-					gs.vy > SWIPE_VELOCITY_THRESHOLD
-				) {
-					closeWithAnimation();
-				} else {
-					Animated.spring(dragY, {
-						toValue: 0,
-						useNativeDriver: true,
-					}).start();
-				}
-			},
-		}),
-	).current;
-
 	return (
 		<Modal
 			visible={visible}
@@ -130,7 +73,7 @@ const AdsFilterBottomSheet: IAdsFilterBottomSheet = ({
 									showsHorizontalScrollIndicator={false}
 								>
 									<View style={styles.chips}>
-										<AdsFilterChip
+										<FilterChip
 											label="Все"
 											isActive={
 												group.activeValue === null
@@ -140,7 +83,7 @@ const AdsFilterBottomSheet: IAdsFilterBottomSheet = ({
 											}
 										/>
 										{group.options.map((opt) => (
-											<AdsFilterChip
+											<FilterChip
 												key={opt.id}
 												label={opt.label}
 												isActive={

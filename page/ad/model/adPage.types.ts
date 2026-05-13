@@ -1,20 +1,8 @@
-import type { ButtonBase } from '@/shared/ui/buttons';
+import type { ActionButton, EditForm } from '@/shared/ui/others';
 
-type SettingsButtonType = {
-	id: number;
-	color: Parameters<typeof ButtonBase>[0]['color'];
-	text: string;
-	onPress: () => void;
-};
-type SettingsButtonsType = SettingsButtonType[];
+type SettingsButtonsType = ActionButton[];
 
-type EditFormData = {
-	title: string;
-	description: string;
-	transferMethod: string;
-	city: string;
-	weightGrams: string;
-};
+type EditFormData = EditForm;
 
 type EditFormErrors = Partial<Record<keyof EditFormData, string>>;
 

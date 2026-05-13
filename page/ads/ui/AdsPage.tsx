@@ -1,12 +1,12 @@
 import { ActivityIndicator, StatusBar, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AdsFilterBottomSheet } from '@/widgets/adsFilterBottomSheet';
 import { COLOR_BG } from '@/shared/assets/styles/color.styles';
 import { PaginationBar } from '@/shared/ui/others';
 import { UIText14Reg } from '@/shared/ui/paragraphs';
 
 import { useAdsPage } from '../lib/useAdsPage.hook';
-import { AdsFilterBottomSheet } from './adsFilterBottomSheet/AdsFilterBottomSheet';
 import { AdsList } from './adsList/AdsList';
 import { AdsSearchRow } from './searchRow/SearchRow';
 
