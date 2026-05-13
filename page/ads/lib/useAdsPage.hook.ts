@@ -10,7 +10,7 @@ import {
 } from '@/shared/api/generated/listings-api';
 import { TransferTypeRu } from '@/shared/model/translates.consts';
 
-import type { FilterGroup } from '../model/AdsFilterPanel.types';
+import type { FilterGroup } from '@/widgets/adsFilterBottomSheet';
 import {
 	CONDITION_FILTER_OPTIONS,
 	TRANSFER_TYPE_FILTER_OPTIONS,
