@@ -21,10 +21,7 @@ const AdDetails: IAdDetails = ({
 }) => {
 	return (
 		<>
-			{/* Title */}
 			<Text style={styles.title}>{title}</Text>
-
-			{/* Tags */}
 			{tags.length > 0 && (
 				<View style={styles.tagsRow}>
 					{tags.map((item) => (
@@ -34,8 +31,6 @@ const AdDetails: IAdDetails = ({
 					))}
 				</View>
 			)}
-
-			{/* Location */}
 			<View style={styles.locationRow}>
 				<Ionicons
 					name="location-outline"
@@ -51,11 +46,7 @@ const AdDetails: IAdDetails = ({
 					Показать на карте
 				</UIText14SB>
 			</TouchableOpacity>
-
-			{/* Description */}
 			<UIText14Reg style={styles.description}>{description}</UIText14Reg>
-
-			{/* Transfer method */}
 			<View style={styles.section}>
 				<Text style={styles.sectionTitle}>Способы передачи</Text>
 				<UIText14Reg style={styles.sectionText}>

@@ -14,7 +14,6 @@ const Avatar: FC<AvatarProps> = ({
 }) => {
 	const { imgSrc, handleError } = useAvatar(src);
 	const sizePx = AVATAR_SIZE[size];
-
 	return (
 		<View
 			style={[
@@ -25,7 +24,17 @@ const Avatar: FC<AvatarProps> = ({
 			]}
 		>
 			<Image
-				source={typeof imgSrc === 'string' ? { uri: imgSrc } : imgSrc}
+				source={
+					typeof imgSrc === 'string'
+						? {
+								uri: imgSrc.replace(
+									'localhost',
+									process.env.EXPO_PUBLIC_ADDRESS ||
+										'10.5.61.102',
+								),
+							}
+						: imgSrc
+				}
 				style={[avatarStyles.image, imageStyle]}
 				onError={handleError}
 			/>

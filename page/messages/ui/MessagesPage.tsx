@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import {
 	ActivityIndicator,
 	FlatList,
-	Image,
 	StatusBar,
 	Text,
 	TouchableOpacity,
@@ -12,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { COLOR_BASE, COLOR_BG } from '@/shared/assets/styles/color.styles';
 import { InputBase } from '@/shared/ui/inputs';
+import { Avatar } from '@/shared/ui/others';
 
 import { useMessagesPage } from '../lib/useMessagesPage';
 import type { ConversationDto } from '../model/messagesPage.types';
@@ -46,18 +46,14 @@ const MessagesPage = () => {
 				activeOpacity={0.7}
 				onPress={() => openChat(item.id)}
 			>
-				{/* Avatar */}
 				<View style={styles.avatarWrapper}>
-					<Image
-						// source={{ uri: avatarSrc }}
-						source={require('@/shared/assets/images/react-logo.png')}
-						style={styles.avatar}
-						resizeMode="cover"
+					<Avatar
+						shape="square"
+						size="large"
+						src={cp?.avatarUrl ?? undefined}
 					/>
 					<View style={styles.onlineDot} />
 				</View>
-
-				{/* Content */}
 				<View style={styles.chatContent}>
 					<Text style={styles.chatName} numberOfLines={1}>
 						{name}
@@ -72,8 +68,6 @@ const MessagesPage = () => {
 						</Text>
 					) : null}
 				</View>
-
-				{/* Meta: time + badge */}
 				<View style={styles.chatMeta}>
 					{!!time && <Text style={styles.chatTime}>{time}</Text>}
 					{item.unreadCount > 0 && (
@@ -96,8 +90,6 @@ const MessagesPage = () => {
 				barStyle="dark-content"
 				backgroundColor={COLOR_BG['bg-default']}
 			/>
-
-			{/* Header */}
 			<View style={styles.header}>
 				<Ionicons
 					name="chatbubbles-outline"
@@ -106,8 +98,6 @@ const MessagesPage = () => {
 				/>
 				<Text style={styles.headerTitle}>Сообщения</Text>
 			</View>
-
-			{/* Search */}
 			<View style={styles.searchWrapper}>
 				<InputBase
 					placeholder="Поиск по чатам"
@@ -122,8 +112,6 @@ const MessagesPage = () => {
 					}
 				/>
 			</View>
-
-			{/* List */}
 			{isLoading ? (
 				<ActivityIndicator
 					style={styles.loader}

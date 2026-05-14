@@ -12,8 +12,6 @@ const styles = StyleSheet.create({
 		flex: 1,
 		backgroundColor: COLOR_BG['bg-default'],
 	},
-
-	// Header
 	header: {
 		flexDirection: 'row',
 		alignItems: 'center',
@@ -29,24 +27,18 @@ const styles = StyleSheet.create({
 		color: COLOR_TEXT['text-black'],
 		marginLeft: 12,
 	},
-
-	// Search
 	searchWrapper: {
 		paddingHorizontal: 16,
 		paddingVertical: 10,
 		borderBottomWidth: 1,
 		borderBottomColor: COLOR_BORDER['border-default'],
 	},
-
-	// List
 	list: {
 		flex: 1,
 	},
 	listContent: {
 		paddingBottom: 20,
 	},
-
-	// Chat row
 	chatRow: {
 		flexDirection: 'row',
 		alignItems: 'center',
@@ -113,8 +105,6 @@ const styles = StyleSheet.create({
 		fontWeight: '600',
 		color: '#fff',
 	},
-
-	// Empty state
 	emptyWrapper: {
 		flex: 1,
 		alignItems: 'center',
@@ -126,8 +116,6 @@ const styles = StyleSheet.create({
 		fontSize: 14,
 		color: COLOR_TEXT['text-secondary'],
 	},
-
-	// Loader
 	loader: {
 		flex: 1,
 		alignSelf: 'center',

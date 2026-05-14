@@ -35,7 +35,7 @@ const useAdsPage = () => {
 			pageNumber: page,
 			pageSize: PAGE_SIZE,
 		},
-		{ refetchOnMountOrArgChange: true },
+		{ refetchOnMountOrArgChange: false },
 	);
 
 	const { data: categoriesData } = useGetCategoriesQuery(undefined, {
@@ -102,6 +102,7 @@ const useAdsPage = () => {
 				author: item.donor
 					? `${item.donor.firstName} ${item.donor.lastName}`
 					: 'Неизвестный автор',
+				authorAvatarUrl: item.donor?.avatarUrl ?? undefined,
 				description: item.city
 					? `Город: ${item.city}`
 					: 'Город не указан',

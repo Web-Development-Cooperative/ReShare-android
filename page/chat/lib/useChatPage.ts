@@ -61,7 +61,6 @@ const useChatPage = () => {
 		conversation?.counterparty ??
 		conversation?.participants?.find((p) => p.id !== myProfile?.id);
 
-	// --- SignalR ---
 	useEffect(() => {
 		if (!chatId) return;
 		const hub = MessageHub.getInstance();
@@ -79,7 +78,6 @@ const useChatPage = () => {
 					'getMessages',
 					{ conversationId: chatId },
 					(draft) => {
-						// Заменяем optimistic-запись реальной при echo
 						const tempId = pendingRef.current.get(message.content);
 						if (tempId && message.senderId === myProfile?.id) {
 							const idx = draft.items.findIndex(
@@ -98,7 +96,6 @@ const useChatPage = () => {
 								return;
 							}
 						}
-						// Входящее сообщение — добавляем
 						if (!draft.items.find((m) => m.id === message.id)) {
 							draft.items.push({
 								id: message.id,
@@ -128,36 +125,41 @@ const useChatPage = () => {
 		};
 	}, [chatId, dispatch, markAsRead, myProfile?.id]);
 
-	// --- Messages list ---
 	const messages: Message[] = useMemo(() => {
 		const items = messagesData?.items ? [...messagesData.items] : [];
 		items.sort(
 			(a, b) =>
 				new Date(a.sentAt).getTime() - new Date(b.sentAt).getTime(),
 		);
-		return items.map((m) => ({
-			id: m.id,
-			senderId: m.senderId,
-			senderName:
-				m.senderId === myProfile?.id
-					? 'Вы'
-					: otherParticipant
-						? `${otherParticipant.firstName} ${otherParticipant.lastName}`
-						: 'Собеседник',
-			senderAvatar:
-				m.senderId === myProfile?.id
-					? (myProfile?.avatarUrl ?? null)
-					: (otherProfile?.avatarUrl ?? null),
-			time: new Date(m.sentAt).toLocaleTimeString('ru-RU', {
-				hour: '2-digit',
-				minute: '2-digit',
-			}),
-			text: m.content,
-			isOwn: m.senderId === myProfile?.id,
-		}));
+		return items.map((m) => {
+			const sentDate = m.sentAt ? new Date(m.sentAt) : null;
+			const time =
+				sentDate && !isNaN(sentDate.getTime())
+					? sentDate.toLocaleTimeString('ru-RU', {
+							hour: '2-digit',
+							minute: '2-digit',
+						})
+					: 'только что';
+			return {
+				id: m.id,
+				senderId: m.senderId,
+				senderName:
+					m.senderId === myProfile?.id
+						? 'Вы'
+						: otherParticipant
+							? `${otherParticipant.firstName} ${otherParticipant.lastName}`
+							: 'Собеседник',
+				senderAvatar:
+					m.senderId === myProfile?.id
+						? (myProfile?.avatarUrl ?? null)
+						: (otherProfile?.avatarUrl ?? null),
+				time,
+				text: m.content,
+				isOwn: m.senderId === myProfile?.id,
+			};
+		});
 	}, [messagesData, myProfile, otherProfile, otherParticipant]);
 
-	// --- Send ---
 	const handleSend = useCallback(async () => {
 		const content = inputValue.trim();
 		if (!content || !chatId || !myProfile?.id) return;
@@ -165,7 +167,6 @@ const useChatPage = () => {
 		const tempId = `temp-${Date.now()}`;
 		pendingRef.current.set(content, tempId);
 
-		// Optimistic update
 		dispatch(
 			messagesApi.util.updateQueryData(
 				'getMessages',
@@ -190,7 +191,6 @@ const useChatPage = () => {
 			await hub.sendMessage(chatId, content);
 			pendingRef.current.delete(content);
 		} catch {
-			// откат
 			dispatch(
 				messagesApi.util.updateQueryData(
 					'getMessages',

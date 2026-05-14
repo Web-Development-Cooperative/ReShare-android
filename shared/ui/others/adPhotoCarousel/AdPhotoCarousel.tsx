@@ -48,8 +48,6 @@ const AdPhotoCarousel: IAdPhotoCarousel = ({
 					resizeMode="cover"
 				/>
 			)}
-
-			{/* Pagination dots */}
 			{photos.length > 1 && (
 				<View style={styles.dotsRow}>
 					{photos.map((_, idx) => (
@@ -63,8 +61,6 @@ const AdPhotoCarousel: IAdPhotoCarousel = ({
 					))}
 				</View>
 			)}
-
-			{/* Photo counter badge */}
 			{photos.length > 1 && (
 				<View style={styles.photoCounter}>
 					<Ionicons name="images-outline" size={12} color="#fff" />

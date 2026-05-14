@@ -27,7 +27,6 @@ const RenderStepTwo = ({
 
 	return (
 		<View style={{ gap: 20 }}>
-			{/* Location */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Местоположение *</Text>
 				<InputBase
@@ -43,8 +42,6 @@ const RenderStepTwo = ({
 					onChange={toggleSavedAddress}
 				/>
 			</View>
-
-			{/* Transfer Methods */}
 			<View style={stepStyles.section}>
 				<Text style={stepStyles.sectionTitle}>Способы передачи *</Text>
 				{TRANSFER_METHOD_OPTIONS.map((opt) => (

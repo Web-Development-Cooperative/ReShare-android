@@ -1,15 +1,15 @@
-import { baseApi, apiTags } from '@/shared/api';
+import { apiTags, baseApi } from '@/shared/api';
 
 import type {
-	UserProfileDto,
-	UpdateProfileRequest,
-	UpdateAvatarRequest,
-	UsersReviewsListParams,
-	UsersReviewsListData,
 	AddReviewRequest,
-	UsersReviewsCreateData,
-	UsersLeaderboardListParams,
+	UpdateAvatarRequest,
+	UpdateProfileRequest,
+	UserProfileDto,
 	UsersLeaderboardListData,
+	UsersLeaderboardListParams,
+	UsersReviewsCreateData,
+	UsersReviewsListData,
+	UsersReviewsListParams,
 } from '@/shared/api/generated/users-api';
 
 export const usersApi = baseApi.injectEndpoints({
@@ -39,7 +39,7 @@ export const usersApi = baseApi.injectEndpoints({
 				method: 'PUT',
 				body: data,
 			}),
-			invalidatesTags: [apiTags.User],
+			invalidatesTags: [{ type: apiTags.Listings }, apiTags.User],
 		}),
 
 		// Обновление аватара
@@ -49,7 +49,7 @@ export const usersApi = baseApi.injectEndpoints({
 				method: 'PUT',
 				body: data,
 			}),
-			invalidatesTags: [apiTags.User],
+			invalidatesTags: [{ type: apiTags.Listings }, apiTags.User],
 		}),
 
 		// Отзывы пользователя
@@ -75,7 +75,7 @@ export const usersApi = baseApi.injectEndpoints({
 				method: 'POST',
 				body: review,
 			}),
-			invalidatesTags: [apiTags.User],
+			invalidatesTags: [apiTags.User, apiTags.Listings, apiTags.Messages],
 		}),
 
 		// Лидерборд пользователей

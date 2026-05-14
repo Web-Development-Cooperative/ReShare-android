@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 import {
 	ActivityIndicator,
 	FlatList,
-	Image,
 	KeyboardAvoidingView,
 	Platform,
 	StatusBar,
@@ -20,6 +19,7 @@ import { useChatPage } from '../lib/useChatPage';
 import { FALLBACK_NAME, FALLBACK_SUBJECT } from '../model/chatPage.consts';
 import type { Message } from '../model/chatPage.types';
 
+import { Avatar } from '@/shared/ui/others';
 import { styles } from './ChatPage.styles';
 
 const ChatPage = () => {
@@ -37,8 +37,6 @@ const ChatPage = () => {
 	} = useChatPage();
 
 	const flatListRef = useRef<FlatList<Message>>(null);
-
-	// Прокрутка вниз при появлении новых сообщений
 	useEffect(() => {
 		if (messages.length > 0) {
 			setTimeout(
@@ -47,8 +45,6 @@ const ChatPage = () => {
 			);
 		}
 	}, [messages.length]);
-
-	// Отмечаем прочитанным при открытии
 	useEffect(() => {
 		handleMarkRead();
 	}, [handleMarkRead]);
@@ -61,18 +57,12 @@ const ChatPage = () => {
 
 	const renderMessage = ({ item }: { item: Message }) => (
 		<View style={[styles.msgRow, item.isOwn && styles.msgRowOwn]}>
-			{/* Avatar */}
-			{item.senderAvatar ? (
-				<Image
-					source={{ uri: item.senderAvatar }}
-					style={styles.msgAvatar}
-					resizeMode="cover"
-				/>
-			) : (
-				<View style={styles.msgAvatar} />
-			)}
+			<Avatar
+				shape="square"
+				size="medium"
+				src={item?.senderAvatar ?? undefined}
+			/>
 
-			{/* Body */}
 			<View style={[styles.msgBody, item.isOwn && styles.msgBodyOwn]}>
 				<View
 					style={[
@@ -101,25 +91,25 @@ const ChatPage = () => {
 				barStyle="dark-content"
 				backgroundColor={COLOR_BG['bg-default']}
 			/>
-
-			{/* Header */}
 			<View style={styles.header}>
 				<TouchableOpacity
 					style={styles.backBtn}
-					onPress={() => router.back()}
+					onPress={() => router.push('/messages')}
 				>
 					<Ionicons name="arrow-back" size={22} color="#000" />
 				</TouchableOpacity>
 
-				{otherProfile?.avatarUrl ? (
-					<Image
-						source={{ uri: otherProfile.avatarUrl }}
-						style={styles.headerAvatar}
-						resizeMode="cover"
-					/>
-				) : (
-					<View style={styles.headerAvatar} />
-				)}
+				{otherProfile?.avatarUrl &&
+					(() => {
+						return (
+							<Avatar
+								shape="square"
+								size="large"
+								src={otherProfile?.avatarUrl}
+								key={'sadf'}
+							/>
+						);
+					})()}
 
 				<View style={styles.headerInfo}>
 					<Text style={styles.headerName} numberOfLines={1}>
@@ -140,7 +130,6 @@ const ChatPage = () => {
 				behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
 				keyboardVerticalOffset={0}
 			>
-				{/* Messages */}
 				{isLoading ? (
 					<ActivityIndicator
 						style={styles.loader}
@@ -162,8 +151,6 @@ const ChatPage = () => {
 						}
 					/>
 				)}
-
-				{/* Footer */}
 				<View style={styles.footer}>
 					<View style={styles.inputRow}>
 						<TextInput

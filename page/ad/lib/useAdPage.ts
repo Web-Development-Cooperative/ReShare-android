@@ -5,6 +5,7 @@ import { useEditListingForm } from '@/features/editListing';
 import { useListingActions } from '@/features/listingActions';
 import { useListingData } from '@/features/listingDataCombine';
 import { useIsListingOwner } from '@/features/listingOwner';
+import { useShareListing } from '@/features/shareListing';
 
 export const useAdPage = () => {
 	const { id } = useLocalSearchParams<{ id: string }>();
@@ -21,6 +22,12 @@ export const useAdPage = () => {
 		tags,
 		ecoMetrics,
 	} = useListingData(id);
+
+	const { handleShare } = useShareListing({
+		title: listing?.title ?? 'Title',
+		description: listing?.description ?? 'descr',
+		url: `http://10.5.57.146/ads/${id}`,
+	});
 
 	const { data: donor } = useGetUserProfileQuery(listing?.donor?.id ?? '', {
 		skip: !listing?.donor?.id,
@@ -51,6 +58,7 @@ export const useAdPage = () => {
 		ad: listing,
 		donor,
 		isLoading,
+		handleShare,
 		mainPhoto: photos.main,
 		otherPhotos: photos.others,
 		allPhotos,

@@ -12,8 +12,6 @@ const styles = StyleSheet.create({
 		flex: 1,
 		backgroundColor: COLOR_BG['bg-default'],
 	},
-
-	// Header
 	header: {
 		flexDirection: 'row',
 		alignItems: 'center',
@@ -57,8 +55,6 @@ const styles = StyleSheet.create({
 		fontWeight: '600',
 		color: COLOR_BASE['green-600'],
 	},
-
-	// Messages list
 	messagesList: {
 		flex: 1,
 	},
@@ -66,8 +62,6 @@ const styles = StyleSheet.create({
 		padding: 12,
 		gap: 12,
 	},
-
-	// Message bubble
 	msgRow: {
 		flexDirection: 'row',
 		alignItems: 'flex-end',
@@ -124,8 +118,6 @@ const styles = StyleSheet.create({
 		color: COLOR_TEXT['text-primary'],
 		lineHeight: 20,
 	},
-
-	// Footer / input
 	footer: {
 		borderTopWidth: 1,
 		borderTopColor: COLOR_BORDER['border-default'],
@@ -163,8 +155,6 @@ const styles = StyleSheet.create({
 	sendBtnDisabled: {
 		backgroundColor: COLOR_BASE['black-15a'],
 	},
-
-	// Loader / empty
 	loader: {
 		flex: 1,
 		alignSelf: 'center',

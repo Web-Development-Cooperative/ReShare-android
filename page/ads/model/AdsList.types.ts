@@ -1,14 +1,5 @@
 import { FC } from 'react';
-
-type Ad = {
-	id: string;
-	title: string;
-	author: string;
-	description: string;
-	tags: { id: string; name: string }[];
-	colorIdx: number;
-	thumbnailUrl?: string | null;
-};
+import { Ad } from '@/shared/ui/others';
 
 type AdsListProps = {
 	data: Ad[];

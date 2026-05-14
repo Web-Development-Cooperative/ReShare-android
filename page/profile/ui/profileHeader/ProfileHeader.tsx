@@ -10,7 +10,7 @@ import { BgBorderDefault } from '@/shared/ui/wrappers';
 import type { ProfileHeaderProps } from '../../model/profilePage.types';
 import { styles } from './ProfileHeader.styles';
 
-const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
+const ProfileHeader = ({ profile, onEditPress }: ProfileHeaderProps) => {
 	const fullName = profile
 		? `${profile.firstName} ${profile.lastName}`
 		: '...';
@@ -40,7 +40,11 @@ const ProfileHeader = ({ profile }: ProfileHeaderProps) => {
 			</View>
 
 			<View style={styles.actions}>
-				<ButtonBase color="brand" style={styles.btnEdit}>
+				<ButtonBase
+					color="brand"
+					style={styles.btnEdit}
+					onPress={onEditPress}
+				>
 					<Ionicons name="pencil-outline" size={16} color="#FFF" />
 					<UIText14SB style={styles.btnTextEdit}>
 						Редактировать профиль
