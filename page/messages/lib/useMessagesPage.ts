@@ -18,8 +18,6 @@ const useMessagesPage = () => {
 	} = useGetConversationsQuery({}, { refetchOnMountOrArgChange: true });
 	const { data: user } = useGetMyProfileQuery();
 
-	// SignalR: при получении любого нового сообщения — перезапрашиваем список
-	// чтобы unreadCount и lastMessage всегда были актуальны с сервера
 	const onMessage = useCallback(
 		(_message: SignalRMessageDto) => {
 			refetch();

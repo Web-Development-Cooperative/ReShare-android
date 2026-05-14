@@ -5,7 +5,11 @@ import { styles } from './AdsList.styles';
 
 import type { IAdsList } from './AdsList.types';
 
-const AdsList: IAdsList = ({ data, listHeaderComponent }) => {
+const AdsList: IAdsList = ({
+	data,
+	listHeaderComponent,
+	listFooterComponent,
+}) => {
 	return (
 		<FlatList
 			data={data}
@@ -18,6 +22,11 @@ const AdsList: IAdsList = ({ data, listHeaderComponent }) => {
 			ListHeaderComponent={
 				listHeaderComponent
 					? () => <>{listHeaderComponent}</>
+					: undefined
+			}
+			ListFooterComponent={
+				listFooterComponent
+					? () => <>{listFooterComponent}</>
 					: undefined
 			}
 			ListEmptyComponent={

@@ -95,18 +95,22 @@ const AdPage = () => {
 						onCancel={handleCancelEdit}
 					/>
 					<AdEcoMetrics metrics={allMetrics} />
-					<AdAuthor
-						avatarUrl={donor?.avatarUrl ?? 'no-picture'}
-						fio={
-							donor?.firstName && donor?.lastName
-								? `${donor.firstName} ${donor.lastName}`
-								: FALLBACK_FIO
-						}
-						rating={donor?.rating ?? FALLBACK_RATING}
-						itemsReceived={donor?.ecoStats?.itemsReceived ?? 0}
-						itemsGifted={donor?.ecoStats?.itemsGifted ?? 0}
-						year={donor?.createdAt.split('-')[0] || FALLBACK_DATE}
-					/>
+					{donor?.avatarUrl && (
+						<AdAuthor
+							avatarUrl={donor.avatarUrl}
+							fio={
+								donor?.firstName && donor?.lastName
+									? `${donor.firstName} ${donor.lastName}`
+									: FALLBACK_FIO
+							}
+							rating={donor?.rating ?? FALLBACK_RATING}
+							itemsReceived={donor?.ecoStats?.itemsReceived ?? 0}
+							itemsGifted={donor?.ecoStats?.itemsGifted ?? 0}
+							year={
+								donor?.createdAt.split('-')[0] || FALLBACK_DATE
+							}
+						/>
+					)}
 					<AdFooter
 						createdAt={
 							data?.createdAt?.split('T')[0] ?? FALLBACK_DATE

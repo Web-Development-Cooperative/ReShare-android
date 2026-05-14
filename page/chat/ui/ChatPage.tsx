@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 import {
 	ActivityIndicator,
 	FlatList,
-	Image,
 	KeyboardAvoidingView,
 	Platform,
 	StatusBar,
@@ -20,6 +19,7 @@ import { useChatPage } from '../lib/useChatPage';
 import { FALLBACK_NAME, FALLBACK_SUBJECT } from '../model/chatPage.consts';
 import type { Message } from '../model/chatPage.types';
 
+import { Avatar } from '@/shared/ui/others';
 import { styles } from './ChatPage.styles';
 
 const ChatPage = () => {
@@ -57,15 +57,12 @@ const ChatPage = () => {
 
 	const renderMessage = ({ item }: { item: Message }) => (
 		<View style={[styles.msgRow, item.isOwn && styles.msgRowOwn]}>
-			{item.senderAvatar ? (
-				<Image
-					source={{ uri: item.senderAvatar }}
-					style={styles.msgAvatar}
-					resizeMode="cover"
-				/>
-			) : (
-				<View style={styles.msgAvatar} />
-			)}
+			<Avatar
+				shape="square"
+				size="medium"
+				src={item?.senderAvatar ?? undefined}
+			/>
+
 			<View style={[styles.msgBody, item.isOwn && styles.msgBodyOwn]}>
 				<View
 					style={[
@@ -97,20 +94,22 @@ const ChatPage = () => {
 			<View style={styles.header}>
 				<TouchableOpacity
 					style={styles.backBtn}
-					onPress={() => router.back()}
+					onPress={() => router.push('/messages')}
 				>
 					<Ionicons name="arrow-back" size={22} color="#000" />
 				</TouchableOpacity>
 
-				{otherProfile?.avatarUrl ? (
-					<Image
-						source={{ uri: otherProfile.avatarUrl }}
-						style={styles.headerAvatar}
-						resizeMode="cover"
-					/>
-				) : (
-					<View style={styles.headerAvatar} />
-				)}
+				{otherProfile?.avatarUrl &&
+					(() => {
+						return (
+							<Avatar
+								shape="square"
+								size="large"
+								src={otherProfile?.avatarUrl}
+								key={'sadf'}
+							/>
+						);
+					})()}
 
 				<View style={styles.headerInfo}>
 					<Text style={styles.headerName} numberOfLines={1}>

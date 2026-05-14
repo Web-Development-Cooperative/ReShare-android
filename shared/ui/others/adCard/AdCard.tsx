@@ -1,3 +1,4 @@
+import { Avatar } from '@/shared/ui/others';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Image, Text, TouchableOpacity, View } from 'react-native';
@@ -22,7 +23,6 @@ function AdCard({ item }: { item: Record<string, any> }) {
 					params: { id: item.id },
 				})
 		: undefined;
-
 	const inner = (
 		<>
 			{item.thumbnailUrl ? (
@@ -59,11 +59,17 @@ function AdCard({ item }: { item: Record<string, any> }) {
 				</Text>
 				<View style={styles.cardAuthorRow}>
 					<View style={styles.authorAvatar}>
-						<Ionicons
-							name="person"
-							size={12}
-							color="rgba(0,0,0,0.4)"
-						/>
+						{item.authorAvatarUrl && (
+							<Avatar
+								src={item.authorAvatarUrl.replace(
+									'localhost',
+									process.env.EXPO_PUBLIC_ADDRESS ||
+										'10.5.61.102',
+								)}
+								size="small"
+								shape="circle"
+							/>
+						)}
 					</View>
 					<Text style={styles.cardAuthor}>{item.author}</Text>
 				</View>

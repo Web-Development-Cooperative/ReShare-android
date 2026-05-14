@@ -1,7 +1,7 @@
 import { FC } from 'react';
 
 type AdAuthorProps = {
-	avatarUrl: string;
+	avatarUrl?: string;
 	fio: string;
 	rating: number;
 	itemsReceived: number;

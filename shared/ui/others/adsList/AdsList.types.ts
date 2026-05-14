@@ -4,6 +4,7 @@ type Ad = {
 	id: string;
 	title: string;
 	author: string;
+	authorAvatarUrl?: string;
 	description: string;
 	tags: { id: string; name: string }[];
 	colorIdx: number;
@@ -14,6 +15,7 @@ type AdsListProps = {
 	data: Ad[];
 	isLoading?: boolean;
 	listHeaderComponent?: ReactNode;
+	listFooterComponent?: ReactNode;
 };
 type IAdsList = FC<AdsListProps>;
 

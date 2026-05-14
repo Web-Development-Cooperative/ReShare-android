@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import {
 	ActivityIndicator,
 	FlatList,
-	Image,
 	StatusBar,
 	Text,
 	TouchableOpacity,
@@ -12,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { COLOR_BASE, COLOR_BG } from '@/shared/assets/styles/color.styles';
 import { InputBase } from '@/shared/ui/inputs';
+import { Avatar } from '@/shared/ui/others';
 
 import { useMessagesPage } from '../lib/useMessagesPage';
 import type { ConversationDto } from '../model/messagesPage.types';
@@ -47,11 +47,10 @@ const MessagesPage = () => {
 				onPress={() => openChat(item.id)}
 			>
 				<View style={styles.avatarWrapper}>
-					<Image
-						// source={{ uri: avatarSrc }}
-						source={require('@/shared/assets/images/react-logo.png')}
-						style={styles.avatar}
-						resizeMode="cover"
+					<Avatar
+						shape="square"
+						size="large"
+						src={cp?.avatarUrl ?? undefined}
 					/>
 					<View style={styles.onlineDot} />
 				</View>
