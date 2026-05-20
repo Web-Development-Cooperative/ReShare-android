@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
 	headerOverlay: {
-		display: 'none',
 		position: 'absolute',
 		top: 0,
 		left: 0,

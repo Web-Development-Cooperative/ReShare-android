@@ -15,7 +15,21 @@ const RenderStepThree = ({
 		title: formData.title || 'Без названия',
 		author: 'Вы',
 		description: formData.description || '',
-		tags: [{ id: 1, name: formData.categoryId || 'Категория' }],
+		tags: formData.transferType
+			? [
+					{
+						id: 'transferType',
+						name: formData.transferType,
+					},
+					{
+						id: formData.categoryId || 1,
+						name: 'Ваша категория',
+					},
+					...(formData.tags ?? [])
+						.filter(Boolean)
+						.map((tag, i) => ({ id: `tag-${i}`, name: tag })),
+				]
+			: [],
 		colorIdx: 0,
 	};
 

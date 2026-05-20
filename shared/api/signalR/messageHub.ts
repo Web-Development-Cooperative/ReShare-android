@@ -10,7 +10,7 @@ export class MessageHub {
 	private constructor() {
 		const gatewayUrl =
 			process.env.EXPO_PUBLIC_GATEWAY_URL ??
-			'http://10.5.61.102:8080/api';
+			'https://api.share-sphere.ru/api';
 		const baseUrl = gatewayUrl.replace(/\/api$/, '');
 		this.hubUrl = `${baseUrl}/hubs/chat`;
 		this.connection = this.buildConnection();

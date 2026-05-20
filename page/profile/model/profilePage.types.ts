@@ -13,6 +13,7 @@ type Tab = { id: string; label: string };
 type ProfileHeaderProps = {
 	profile?: UserProfileDto;
 	onEditPress: () => void;
+	onLogoutPress: () => void;
 };
 
 export type { Ad, Metric, ProfileHeaderProps, Tab };

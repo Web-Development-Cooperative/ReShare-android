@@ -98,7 +98,7 @@ const useNewPublication = () => {
 				weightGrams: formData.weightGrams
 					? Math.round(+formData.weightGrams * 1000)
 					: 0,
-				tags: [],
+				tags: formData.tags?.filter(Boolean) || [],
 			};
 
 			const { id } = await createListing(dto).unwrap();

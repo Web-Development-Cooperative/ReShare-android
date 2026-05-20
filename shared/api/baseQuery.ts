@@ -1,7 +1,7 @@
 import { fetchBaseQuery } from '@reduxjs/toolkit/query';
 
 const BASE_URL =
-	process.env.EXPO_PUBLIC_GATEWAY_URL ?? 'http://10.5.61.102:8080/api';
+	process.env.EXPO_PUBLIC_GATEWAY_URL ?? 'https://api.share-sphere.ru/api';
 
 export const BASE_API_URL = BASE_URL;
 

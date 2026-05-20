@@ -67,4 +67,19 @@ export const stepStyles = StyleSheet.create({
 		color: '#DC2626',
 		marginTop: 2,
 	},
+	tagsList: {
+		flexDirection: 'row',
+		flexWrap: 'wrap',
+		gap: 8,
+		marginTop: 4,
+	},
+	tag: {
+		paddingHorizontal: 10,
+		paddingVertical: 4,
+		borderRadius: 999,
+		borderWidth: 1,
+		borderColor: 'rgba(0,0,0,0.15)',
+		backgroundColor: 'rgba(0,0,0,0.05)',
+		fontSize: 13,
+	},
 });

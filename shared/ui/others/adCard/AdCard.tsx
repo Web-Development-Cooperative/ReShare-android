@@ -77,7 +77,7 @@ function AdCard({ item }: { item: Record<string, any> }) {
 					{item.description}
 				</Text>
 				<View style={styles.tagsRow}>
-					{item.tags.slice(0, 2).map((tag: Record<string, any>) => (
+					{item.tags?.map((tag: Record<string, any>) => (
 						<View key={tag.id} style={styles.tag}>
 							<Text style={styles.tagText}>{tag.name}</Text>
 						</View>

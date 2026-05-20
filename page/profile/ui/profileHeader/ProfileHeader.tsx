@@ -10,7 +10,11 @@ import { BgBorderDefault } from '@/shared/ui/wrappers';
 import type { ProfileHeaderProps } from '../../model/profilePage.types';
 import { styles } from './ProfileHeader.styles';
 
-const ProfileHeader = ({ profile, onEditPress }: ProfileHeaderProps) => {
+const ProfileHeader = ({
+	profile,
+	onEditPress,
+	onLogoutPress,
+}: ProfileHeaderProps) => {
 	const fullName = profile
 		? `${profile.firstName} ${profile.lastName}`
 		: '...';
@@ -57,6 +61,18 @@ const ProfileHeader = ({ profile, onEditPress }: ProfileHeaderProps) => {
 				>
 					<Ionicons
 						name="share-social-outline"
+						size={18}
+						color={COLOR_TEXT['text-primary']}
+					/>
+				</ButtonBase>
+				<ButtonBase
+					color="transparent"
+					withBorder
+					style={styles.btnShare}
+					onPress={onLogoutPress}
+				>
+					<Ionicons
+						name="log-out-outline"
 						size={18}
 						color={COLOR_TEXT['text-primary']}
 					/>

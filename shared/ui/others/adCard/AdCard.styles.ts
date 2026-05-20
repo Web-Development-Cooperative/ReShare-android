@@ -187,9 +187,9 @@ const styles = StyleSheet.create({
 	},
 	tagsRow: {
 		flexDirection: 'row',
-		flexWrap: 'wrap',
 		gap: 4,
 		marginTop: 2,
+		overflow: 'hidden',
 	},
 	tag: {
 		backgroundColor: COLORS.tagBg,

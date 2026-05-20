@@ -11,6 +11,7 @@ type ListingFormData = {
 	categoryId: string;
 	condition: ItemCondition;
 	description: string;
+	tags: string[];
 	weightGrams: string;
 	location: string;
 	transferMethod: TransferMethod;

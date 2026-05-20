@@ -108,6 +108,18 @@ const useRenderStepOne = ({
 		[updateFormData, setErrors],
 	);
 
+	const updateTags = useCallback(
+		(text: string) => {
+			const parsed =
+				text.slice(-2) === ', ' ? text.slice(0, -2) : text;
+			updateFormData(
+				'tags',
+				parsed.split(',').map((t) => t.trim()),
+			);
+		},
+		[updateFormData],
+	);
+
 	return {
 		optionsCategory,
 		updateType,
@@ -118,6 +130,7 @@ const useRenderStepOne = ({
 		updateCategory,
 		updateCondition,
 		updateDescription,
+		updateTags,
 	};
 };
 

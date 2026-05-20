@@ -5,6 +5,7 @@ import { COLOR_BG } from '@/shared/assets/styles/color.styles';
 import { AdsList, PaginationBar } from '@/shared/ui/others';
 
 import { useEditProfileModal } from '../lib/useEditProfileModal';
+import { useLogout } from '../lib/useLogout';
 import { useProfilePage } from '../lib/useProfilePage.hook';
 import { EcoMetricsSection } from './ecoMetricsSection/EcoMetricsSection';
 import { EditProfileModal } from './editProfileModal/EditProfileModal';
@@ -29,10 +30,15 @@ function ProfilePage() {
 	} = useProfilePage();
 
 	const editModal = useEditProfileModal(profile);
+	const logout = useLogout();
 
 	const ListHeader = (
 		<View>
-			<ProfileHeader profile={profile} onEditPress={editModal.open} />
+			<ProfileHeader
+				profile={profile}
+				onEditPress={editModal.open}
+				onLogoutPress={logout}
+			/>
 			<EcoMetricsSection metrics={metrics} />
 			<ProfileTabs
 				tabs={tabs}

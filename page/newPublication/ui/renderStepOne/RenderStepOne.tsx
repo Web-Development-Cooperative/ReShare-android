@@ -4,7 +4,7 @@ import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { ButtonBase } from '@/shared/ui/buttons';
 import { InputBase, TextareaBase } from '@/shared/ui/inputs';
 import { Dropdown } from '@/shared/ui/others';
-import { UIText14Reg, UIText14SB } from '@/shared/ui/paragraphs';
+import { UIText12Reg, UIText14Reg, UIText14SB } from '@/shared/ui/paragraphs';
 
 import { useRenderStepOne } from '../../lib/useRenderStepOne';
 import {
@@ -33,6 +33,7 @@ const RenderStepOne = ({
 		updateCategory,
 		updateCondition,
 		updateDescription,
+		updateTags,
 	} = useRenderStepOne({ formData, updateFormData, errors, setErrors });
 
 	return (
@@ -182,6 +183,28 @@ const RenderStepOne = ({
 					stateStyle={errors.description ? 'error' : 'default'}
 					helper={errors.description}
 				/>
+			</View>
+			<View style={stepStyles.section}>
+				<Text style={stepStyles.sectionTitle}>Теги</Text>
+				<InputBase
+					placeholder="Например: одежда, книги, электроника"
+					value={formData.tags?.join(', ') || ''}
+					onChangeText={updateTags}
+					stateStyle="default"
+					helper="Введите теги через запятую"
+				/>
+				{(formData.tags?.filter(Boolean).length ?? 0) > 0 && (
+					<View style={stepStyles.tagsList}>
+						{(formData.tags!.slice(-1)[0] !== ''
+							? formData.tags!
+							: formData.tags!.slice(0, -1)
+						).map((tag, i) => (
+							<View key={i} style={stepStyles.tag}>
+								<UIText12Reg>{tag}</UIText12Reg>
+							</View>
+						))}
+					</View>
+				)}
 			</View>
 		</View>
 	);
