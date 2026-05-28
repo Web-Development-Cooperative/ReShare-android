@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "mobileDiplom",
-    "slug": "mobileDiplom",
+    "name": "Share sphere",
+    "slug": "share-sphere",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./shared/assets/images/icon.png",
-    "scheme": "mobileDiplom",
+    "icon": "./shared/assets/images/icon_a.png",
+    "scheme": "share-sphere",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -14,17 +14,17 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./shared/assets/images/android-icon-foreground.png",
-        "backgroundImage": "./shared/assets/images/android-icon-background.png",
-        "monochromeImage": "./shared/assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./shared/assets/images/icon-foreground_a.png",
+        "backgroundImage": "./shared/assets/images/icon-background_a.png",
+        "monochromeImage": "./shared/assets/images/icon-monochrome_a.png"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.mobileDiplom"
+      "package": "com.anonymous.sharesphere"
     },
     "web": {
       "output": "static",
-      "favicon": "./shared/assets/images/favicon.png"
+      "favicon": "./shared/assets/images/favicon_a.png"
     },
     "plugins": [
       "expo-router",
@@ -57,8 +57,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "da3c2854-b529-4ce1-b094-4d01ad0714f0"
+        "projectId": "d409f96c-62d4-4cd8-b232-752220fd85a8"
       }
-    }
+    },
+    "owner": "web-development-cooperative"
   }
 }
